@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ganesh Kotyala: learning backend development in public</title>
+<meta name="description" content="Uma Karthikeya Ganesh Kotyala, B.Tech student at IIIT Sri City, learning backend development in Python, FastAPI and SQL, one day at a time.">
+<meta name="theme-color" content="#F4F6F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F141D" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+  IDEA    A study notebook. Ruled paper, a rose margin line, dates in the margin,
+          mistakes struck through and corrected in ink. The one loud thing is the plan:
+          every day of the four months drawn as a square, filled in as the days are done.
+  COLOUR  cool paper, blue-black ink, ballpoint blue for work done, margin rose for today and corrections.
+  TYPE    Archivo throughout (width axis for display), JetBrains Mono only for code.
+*/
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#F4F6F5,#0F141D);
+  --sheet:light-dark(#FBFCFB,#131A26);
+  --ink:light-dark(#172036,#E3E8F1);
+  --soft:light-dark(#3A4560,#C2CAD8);
+  --muted:light-dark(#69748A,#8C97AB);
+  --rule:light-dark(#DFE5EE,#1A2231);
+  --line:light-dark(#C9D2DF,#2A3448);
+  --blue:light-dark(#2340B5,#8EA3FF);
+  --rose:light-dark(#D3435C,#F0899D);
+  --rosebg:light-dark(#FBE7EB,#2A1A24);
+  --cover:#1B2A66;--coverink:#EEF1FA;--covermuted:#AEB8DA;
+  --code:#121A2D;--codeink:#DCE2EE;
+  --m:clamp(132px,13vw,184px);
+  --sans:'Archivo',system-ui,'Segoe UI',Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --lh:28px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/var(--lh) var(--sans);font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased;overflow-x:clip;
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% var(--lh);background-position:0 20px}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:2px}
+code{font-family:var(--mono);font-size:.86em}
+p{margin:0}
+h1,h2,h3{margin:0;font-weight:700;text-wrap:balance}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the sheet: a margin column, the rose margin line, then content */
+.sheet{position:relative;max-width:1380px;margin:0 auto}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--m) + 12px);width:1.5px;background:var(--rose);opacity:.75;pointer-events:none}
+.row{display:grid;grid-template-columns:var(--m) minmax(0,1fr);column-gap:42px;padding-right:max(3vw,20px)}
+.mg{grid-column:1;text-align:right;color:var(--muted);font-size:15px;line-height:var(--lh);padding-left:16px}
+.mg b{display:block;color:var(--ink);font-weight:600}
+.ct{grid-column:2}
+@media (max-width:760px){
+  :root{--m:0px}
+  .sheet::before{left:14px}
+  .row{grid-template-columns:minmax(0,1fr);column-gap:0;padding:0 18px 0 32px}
+  .mg{grid-column:1;text-align:left;padding-left:0}
+  .mg b{display:inline;margin-right:8px}
+  .ct{grid-column:1}
+}
+
+/* ---------- top line ---------- */
+.top{padding-top:20px;padding-bottom:var(--lh);align-items:start}
+.top .ct{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 28px;flex-wrap:wrap}
+.top nav{display:flex;gap:4px 24px;flex-wrap:wrap}
+.top nav a{color:var(--ink);text-decoration:none;font-weight:500;line-height:var(--lh)}
+.top nav a:hover{color:var(--blue);text-decoration:underline}
+.datebox{display:flex;gap:18px;font-size:14px;color:var(--muted);line-height:var(--lh)}
+.datebox span{display:inline-flex;gap:8px;align-items:baseline}
+.datebox output{color:var(--ink);font-weight:600;border-bottom:1.5px solid var(--line);padding:0 4px;min-width:3.4em;text-align:center}
+@media (max-width:760px){.top .mg{display:none}.datebox{order:-1;width:100%}}
+
+/* ---------- hero ---------- */
+.hero{padding-bottom:calc(var(--lh)*1.5)}
+.name{font:800 clamp(52px,7.3vw,112px)/1 var(--sans);font-variation-settings:"wdth" 125;letter-spacing:-.035em;margin:calc(var(--lh)*.5) 0 var(--lh);color:var(--ink)}
+.name span{white-space:nowrap}
+.lede{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--lh) 48px;align-items:start;max-width:1080px}
+@media (min-width:1000px){.lede{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.lede p{font-size:clamp(18px,1.35vw,20px);line-height:var(--lh);max-width:32em}
+.lede .acts{margin-top:var(--lh)}
+.lede p strong{font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--blue);color:var(--paper);font-weight:600;text-decoration:none;font-size:16px;transition:background-color .2s}
+.btn:hover{background:var(--ink)}
+.acts a:not(.btn){font-weight:500;color:var(--ink)}
+.acts a:not(.btn):hover{color:var(--blue)}
+
+/* the plan calendar */
+.plan{padding-bottom:var(--lh)}
+.plan .mg b{font-size:15px}
+.cal{display:grid;grid-template-columns:18px repeat(17,minmax(0,46px));gap:5px;margin-top:2px}
+.cal .ml{font-size:13px;color:var(--muted);line-height:20px;white-space:nowrap;padding-bottom:2px}
+.cal .wd{font-size:12px;color:var(--muted);display:flex;align-items:center;line-height:1}
+.d{appearance:none;font:inherit;margin:0;padding:4px 5px;aspect-ratio:1;border-radius:4px;border:1px solid var(--line);background:var(--sheet);color:var(--muted);font-size:11.5px;line-height:1;text-align:left;display:flex;align-items:flex-start;position:relative}
+.d.past{cursor:pointer;border-color:transparent;background:var(--sheet);color:var(--muted);transition:background-color .45s ease,color .45s ease}
+.d.past.on{background:var(--tone);color:var(--toneink)}
+.d.past:hover,.d.past:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.d.today{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--rose)}
+.d.fut{background:var(--paper);color:color-mix(in oklab,var(--muted) 70%,transparent)}
+.d.fut.m1{border-style:solid}
+@media (max-width:760px){.cal{grid-template-columns:12px repeat(17,minmax(0,1fr));gap:2px}.d{font-size:0;padding:0;border-radius:2px}.cal .wd{font-size:10px}.cal .ml{font-size:11px}.d.today{box-shadow:0 0 0 1.5px var(--paper),0 0 0 3px var(--rose)}}
+.readout{margin-top:var(--lh);min-height:calc(var(--lh)*2);max-width:46em;font-size:16px;color:var(--soft)}
+.readout b{color:var(--ink);font-weight:600}
+.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:6px}
+.legend .lg2{margin-left:18px}
+@media (max-width:760px){.legend .lg2{margin-left:0;flex-basis:100%}}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px}
+
+/* ---------- section heads ---------- */
+.sec{padding-top:calc(var(--lh)*2);padding-bottom:calc(var(--lh)*2)}
+.h2{font:750 clamp(34px,4.4vw,60px)/1.05 var(--sans);font-variation-settings:"wdth" 118;letter-spacing:-.025em;margin-bottom:var(--lh)}
+.intro{max-width:40em;color:var(--soft);font-size:18px}
+.sec .mg{padding-top:10px}
+
+/* ---------- work ---------- */
+.entries{margin-top:calc(var(--lh)*2)}
+.entry{padding-top:var(--lh);padding-bottom:calc(var(--lh)*1.5);border-top:1.5px solid var(--line)}
+.entry:last-child{border-bottom:1.5px solid var(--line)}
+.entry .mg{padding-top:4px}
+.entry h3{font:700 clamp(26px,2.6vw,36px)/1.1 var(--sans);font-variation-settings:"wdth" 112;letter-spacing:-.018em}
+.stack{color:var(--muted);font-size:15px;margin-top:6px}
+.ebody{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--lh) 48px;margin-top:var(--lh)}
+@media (min-width:1080px){.ebody{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.ebody .txt p{max-width:36em}
+.ebody .txt p+p{margin-top:14px}
+.ebody h4{font-size:15px;font-weight:600;margin:var(--lh) 0 6px;color:var(--ink)}
+.ebody ul{margin:0;padding-left:20px;color:var(--soft);display:grid;gap:4px}
+.ebody li::marker{color:var(--rose)}
+.links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:var(--lh);font-weight:500}
+.pending{color:var(--muted)}
+
+/* terminal and code */
+.term{background:var(--code);color:var(--codeink);border-radius:10px;overflow:hidden;font:400 13.5px/1.7 var(--mono)}
+.term .tb{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;font:500 13px/1.4 var(--sans);color:#93A0BA;border-bottom:1px solid rgba(220,226,238,.12)}
+.term pre{margin:0;padding:14px 0;overflow-x:auto}
+.term .ln{display:block;padding:0 18px;white-space:pre}
+.term.num .ln{padding-left:50px;position:relative}
+.term.num .ln::before{content:attr(data-n);position:absolute;left:0;width:34px;text-align:right;color:#56627C}
+.tk{color:#9DB2FF}.ts{color:#F3B4C1}.tc{color:#7C879C;font-style:italic}.tp{color:#7C879C}.to{color:#9FE0C0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font:500 14px var(--sans);min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--sheet);color:var(--soft);cursor:pointer}
+.tabs button:hover{border-color:var(--blue);color:var(--blue)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cap{font-size:15px;color:var(--soft);margin-top:12px;min-height:var(--lh)}
+.small-term{margin-top:var(--lh)}
+
+/* ---------- practice ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:calc(var(--lh)*1.5) 0 var(--lh)}
+.filters button{font:500 14.5px var(--sans);min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--sheet);color:var(--soft);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.filters button span{color:var(--muted);font-variant-numeric:tabular-nums}
+.filters button:hover{border-color:var(--blue);color:var(--blue)}
+.filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.filters button[aria-pressed=true] span{color:inherit;opacity:.75}
+.pl{width:100%;border-collapse:collapse;font-size:15.5px;max-width:980px}
+.pl th{text-align:left;font-weight:500;font-size:14px;color:var(--muted);padding:0 16px 8px 0;border-bottom:1.5px solid var(--ink)}
+.pl td{padding:10px 16px 10px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+.pl td.n{font-variant-numeric:tabular-nums;color:var(--muted);width:4.2em}
+.pl td.dt{color:var(--muted);white-space:nowrap}
+@media (min-width:641px){.pl td.pt{white-space:nowrap}}
+.pt-link{color:inherit;text-decoration-color:var(--line)}
+.pt-link:hover{color:var(--blue);text-decoration-color:currentColor}
+.st{white-space:nowrap;font-size:14.5px}
+.st.again{color:var(--blue);font-weight:500}
+.st.due{color:var(--rose);font-weight:500}
+.more{margin-top:var(--lh);display:flex;gap:16px 28px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:15px}
+.more button{font:600 15px var(--sans);background:none;border:0;padding:0;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:4px;min-height:36px}
+@media (max-width:640px){.pl thead{display:none}.pl tr{display:grid;grid-template-columns:3.6em minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--line)}.pl td{border:0;padding:0}.pl td.n{grid-row:span 3;width:auto}.pl td.dt{display:none}.pl td.pt{color:var(--muted);font-size:14px}}
+
+/* ---------- mistakes ---------- */
+.errs{list-style:none;margin:calc(var(--lh)*1.5) 0 0;padding:0}
+.errs li{display:grid;grid-template-columns:var(--m) minmax(0,1fr);column-gap:42px;padding:14px 0;border-top:1px solid var(--line);margin-left:calc((var(--m) + 42px) * -1)}
+.errs li:last-child{border-bottom:1px solid var(--line)}
+.errs .mg{padding-top:0}
+.wrong{color:var(--soft);max-width:44em;font-size:15.5px}
+.wrong s{text-decoration-color:var(--rose);text-decoration-thickness:1.5px}
+.right{font-size:19px;font-weight:500;color:var(--ink);margin-top:4px;max-width:40em}
+@media (max-width:760px){.errs li{grid-template-columns:minmax(0,1fr);margin-left:0}.errs .mg{font-size:14px}}
+
+/* ---------- now ---------- */
+.nowgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:calc(var(--lh)*2) 64px;margin-top:var(--lh)}
+@media (min-width:1080px){.nowgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.nowgrid h3{font:700 22px/var(--lh) var(--sans);font-variation-settings:"wdth" 110;margin-bottom:10px}
+.nl{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.nl li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.nl li>span:first-child{color:var(--muted)}
+.nl li.done>span:first-child{color:var(--blue);font-weight:600}
+@media (max-width:520px){.nl li{grid-template-columns:minmax(0,1fr);gap:0}}
+.cl{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.cl li{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:2px 14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.cl .sha{font:500 13px/var(--lh) var(--mono);color:var(--blue)}
+.cl .msg{overflow-wrap:anywhere}
+.cl .meta{grid-column:2;color:var(--muted);font-size:14px;line-height:20px}
+.src{color:var(--muted);font-size:14px;margin-top:10px}
+
+/* ---------- contact: the back cover ---------- */
+.cover{background:var(--cover);color:var(--coverink);margin-top:calc(var(--lh)*2)}
+.cover .sheet::before{display:none}
+.cover .row{padding-top:calc(var(--lh)*3);padding-bottom:calc(var(--lh)*1.5)}
+.cover .mg{color:var(--covermuted)}
+.cover p{color:var(--covermuted);max-width:40em}
+.mail{display:inline-block;white-space:nowrap;color:var(--coverink);text-decoration:none;font:750 clamp(26px,4.5vw,76px)/1.05 var(--sans);font-variation-settings:"wdth" 118;letter-spacing:-.03em;margin:14px 0 var(--lh);overflow-wrap:anywhere;background:linear-gradient(var(--rose),var(--rose)) 0 100%/0 3px no-repeat;padding-bottom:6px;transition:background-size .45s cubic-bezier(.2,.7,.2,1)}
+.mail:hover{background-size:100% 3px}
+@media (max-width:620px){.mail{white-space:normal;font-size:clamp(22px,7.2vw,40px)}}
+.mail:focus-visible{outline-color:#F0899D}
+.clinks{display:flex;flex-wrap:wrap;gap:10px 36px;margin-top:calc(var(--lh)*1.5)}
+.clinks a{color:var(--coverink);font-weight:600;font-size:17px}
+.colo{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin-top:calc(var(--lh)*3);padding-top:16px;border-top:1px solid rgba(238,241,250,.16);font-size:14px;color:var(--covermuted)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media print{body{background:none}.sheet::before{display:none}.cover{background:none;color:#000}}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="row top">
+    <div class="mg"></div>
+    <div class="ct">
+      <nav aria-label="Sections"><a href="#work">Work</a><a href="#practice">Practice</a><a href="#mistakes">Mistakes</a><a href="#now">Now</a><a href="#contact">Contact</a></nav>
+      <div class="datebox" aria-label="Last updated"><span>Date <output id="dDate"></output></span><span>Day <output id="dDay"></output></span></div>
+    </div>
+  </header>
+
+  <section class="row hero" aria-labelledby="name">
+    <div class="mg"></div>
+    <div class="ct">
+      <h1 class="name" id="name"><span>Ganesh</span> <span>Kotyala</span></h1>
+      <div class="lede">
+        <p id="lede1">I'm a third-year B.Tech student at IIIT Sri City, learning backend development in public. Python first, then APIs and databases, then AI.</p>
+        <div>
+          <p>I write the core logic myself, commit every day, and end each night with notes on what I got wrong. I'm looking for a <strong>startup internship</strong> where I can learn by shipping.</p>
+          <div class="acts"><a class="btn" href="mailto:kukganesh.1010@gmail.com">Email me</a><a href="https://github.com/kukganesh">GitHub</a><a href="https://www.linkedin.com/in/kotyala-uma-karthikeya-ganesh-385378321">LinkedIn</a><a href="resume.pdf" data-resume hidden>Resume</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row plan" aria-labelledby="plan-h">
+    <div class="mg"><b id="planWeek"></b><span id="planDates"></span></div>
+    <div class="ct">
+      <h2 class="vh" id="plan-h">The four-month plan, one square per day</h2>
+      <div class="cal" id="cal"></div>
+      <p class="readout" id="readout" aria-live="polite"></p>
+      <p class="legend"><span>Fewer commits</span><i style="background:color-mix(in oklab,var(--blue) 26%,var(--sheet))"></i><i style="background:color-mix(in oklab,var(--blue) 55%,var(--sheet))"></i><i style="background:color-mix(in oklab,var(--blue) 80%,var(--sheet))"></i><i style="background:var(--blue)"></i><span>More commits</span><span class="lg2">The ringed square is today. Empty squares are the days still ahead.</span></p>
+    </div>
+  </section>
+
+  <section class="row sec" id="work" aria-labelledby="work-h">
+    <div class="mg"><b id="workCount"></b>built while learning</div>
+    <div class="ct">
+      <h2 class="h2" id="work-h">What I've built so far</h2>
+      <p class="intro">Small tools, each one the practice project for a few days of the plan. None of them is a product. They're where I learned the thing written on the label, and the code is all mine.</p>
+    </div>
+  </section>
+  <div id="entries"></div>
+
+  <section class="row sec" id="practice" aria-labelledby="pr-h">
+    <div class="mg"><b id="prCount"></b>LeetCode</div>
+    <div class="ct">
+      <h2 class="h2" id="pr-h">Practice, most days</h2>
+      <p class="intro" id="prIntro"></p>
+      <div class="filters" id="filters" role="group" aria-label="Filter by pattern"></div>
+      <table class="pl"><thead><tr><th>#</th><th>Problem</th><th>Pattern</th><th>First solved</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+      <div class="more"><button type="button" id="showAll"></button><span>This list is rebuilt every night from the daily problem lists in my practice repos, including the cold redos I do from a blank file. The full record of submissions is on <a href="https://leetcode.com/u/vC9YtQF0m8/">my LeetCode profile</a>.</span></div>
+    </div>
+  </section>
+
+  <section class="row sec" id="mistakes" aria-labelledby="er-h">
+    <div class="mg"><b>From the notes</b>one line a night</div>
+    <div class="ct">
+      <h2 class="h2" id="er-h">What I got wrong</h2>
+      <p class="intro">Every night's notes end with the day's mistakes and how I fixed them. These are the ones worth keeping, in my own words.</p>
+      <ul class="errs" id="errs"></ul>
+    </div>
+  </section>
+
+  <section class="row sec" id="now" aria-labelledby="now-h">
+    <div class="mg"><b id="nowWeek"></b>of the plan</div>
+    <div class="ct">
+      <h2 class="h2" id="now-h">Now</h2>
+      <div class="nowgrid">
+        <div>
+          <h3>On the list</h3>
+          <ul class="nl" id="nowList"></ul>
+          <h3 style="margin-top:calc(var(--lh)*2)">Tools</h3>
+          <ul class="nl" id="toolList"></ul>
+        </div>
+        <div>
+          <h3>Latest commits</h3>
+          <ul class="cl" id="cl"></ul>
+          <p class="src" id="cst"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="cover" id="contact">
+  <div class="sheet">
+    <div class="row">
+      <div class="mg"><b style="color:var(--coverink)">Contact</b>usually the same day</div>
+      <div class="ct">
+        <p>If you're hiring a backend intern, or you'd just like to talk about any of this, write to me.</p>
+        <a class="mail" href="mailto:kukganesh.1010@gmail.com">kukganesh.1010<wbr>@gmail.com</a>
+        <div class="clinks"><a href="https://www.linkedin.com/in/kotyala-uma-karthikeya-ganesh-385378321">LinkedIn</a><a href="https://github.com/kukganesh">GitHub</a><a href="https://leetcode.com/u/vC9YtQF0m8/">LeetCode</a><a href="resume.pdf" data-resume hidden>Resume</a></div>
+        <div class="colo"><span>Uma Karthikeya Ganesh Kotyala, Sri City, India. Set in Archivo and JetBrains Mono, written by hand in HTML, CSS and JavaScript.</span><span id="colo"></span></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* The page's numbers come from data.json (written every night by scripts/update_data.py)
+   and its hand-written parts from content.json. The copies below are only used if those
+   files can't be loaded, for example when this file is opened straight from the disk. */
+const FALLBACK_DATA = {"generated": "2026-12-10T23:26:06+05:30", "today": "2026-12-10", "plan": {"start": "2026-11-29", "weeks": 17}, "commits": {"2026-11-29": 7, "2026-11-30": 10, "2026-12-01": 5, "2026-12-02": 5, "2026-12-03": 4, "2026-12-04": 13, "2026-12-05": 5, "2026-12-06": 12, "2026-12-07": 7, "2026-12-08": 4, "2026-12-09": 4, "2026-12-10": 10}, "latest": [{"sha": "ae1815c", "message": "Add problem 4 to Problems_List.md", "repo": "python-week2", "date": "2026-12-10T23:21:01+05:30"}, {"sha": "5f76ef9", "message": "update readme", "repo": "expense-tracker-api", "date": "2026-12-10T22:31:20+05:30"}, {"sha": "8a5a86e", "message": "Update README for the standalone repo", "repo": "expense-tracker-api", "date": "2026-12-10T21:38:35+05:30"}, {"sha": "c744055", "message": "Expense tracker API with FastAPI and SQLite", "repo": "expense-tracker-api", "date": "2026-12-10T21:35:56+05:30"}, {"sha": "008d5bf", "message": "add day12 notes", "repo": "python-week2", "date": "2026-12-10T19:05:49+05:30"}], "problems": [{"num": 1, "title": "Two Sum", "slug": "two-sum", "pattern": "Hashmaps and sets", "patternGuessed": false, "first": "2026-11-30", "redos": ["2026-12-06"], "redoLater": false}, {"num": 49, "title": "Group Anagrams", "slug": "group-anagrams", "pattern": "Hashmaps and sets", "patternGuessed": false, "first": "2026-11-30", "redos": ["2026-12-06"], "redoLater": false}, {"num": 121, "title": "Best Time to Buy and Sell Stock", "slug": "best-time-to-buy-and-sell-stock", "pattern": "One pass", "patternGuessed": false, "first": "2026-11-30", "redos": ["2026-12-07"], "redoLater": false}, {"num": 125, "title": "Valid Palindrome", "slug": "valid-palindrome", "pattern": "Two pointers", "patternGuessed": false, "first": "2026-11-30", "redos": [], "redoLater": false}, {"num": 242, "title": "Valid Anagram", "slug": "valid-anagram", "pattern": "Hashmaps and sets", "patternGuessed": false, "first": "2026-11-30", "redos": [], "redoLater": false}, {"num": 26, "title": "Remove Duplicates from Sorted Array", "slug": "remove-duplicates-from-sorted-array", "pattern": "Two pointers", "patternGuessed": false, "first": "2026-12-01", "redos": [], "redoLater": false}, {"num": 169, "title": "Majority Element", "slug": "majority-element", "pattern": "Hashmaps and sets", "patternGuessed": false, "first": "2026-12-01", "redos": [], "redoLater": false}, {"num": 268, "title": "Missing Number", "slug": "missing-number", "pattern": "One pass", "patternGuessed": false, "first": "2026-12-01", "redos": [], "redoLater": false}, {"num": 283, "title": "Move Zeroes", "slug": "move-zeroes", "pattern": "Two pointers", "patternGuessed": false, "first": "2026-12-01", "redos": [], "redoLater": false}, {"num": 344, "title": "Reverse String", "slug": "reverse-string", "pattern": "Two pointers", "patternGuessed": false, "first": "2026-12-01", "redos": [], "redoLater": false}, {"num": 387, "title": "First Unique Character in a String", "slug": "first-unique-character-in-a-string", "pattern": "Hashmaps and sets", "patternGuessed": false, "first": "2026-12-01", "redos": [], "redoLater": false}, {"num": 9, "title": "Palindrome Number", "slug": "palindrome-number", "pattern": "Strings and numbers", "patternGuessed": false, "first": "2026-12-02", "redos": [], "redoLater": false}, {"num": 11, "title": "Container With Most Water", "slug": "container-with-most-water", "pattern": "Two pointers", "patternGuessed": false, "first": "2026-12-02", "redos": [], "redoLater": false}, {"num": 14, "title": "Longest Common Prefix", "slug": "longest-common-prefix", "pattern": "Strings and numbers", "patternGuessed": false, "first": "2026-12-02", "redos": [], "redoLater": false}, {"num": 20, "title": "Valid Parentheses", "slug": "valid-parentheses", "pattern": "Stack", "patternGuessed": false, "first": "2026-12-02", "redos": ["2026-12-03", "2026-12-08"], "redoLater": false}, {"num": 167, "title": "Two Sum II - Input Array Is Sorted", "slug": "two-sum-ii-input-array-is-sorted", "pattern": "Two pointers", "patternGuessed": false, "first": "2026-12-02", "redos": [], "redoLater": false}, {"num": 704, "title": "Binary Search", "slug": "binary-search", "pattern": "Binary search", "patternGuessed": false, "first": "2026-12-02", "redos": ["2026-12-05"], "redoLater": false}, {"num": 35, "title": "Search Insert Position", "slug": "search-insert-position", "pattern": "Binary search", "patternGuessed": false, "first": "2026-12-03", "redos": [], "redoLater": false}, {"num": 53, "title": "Maximum Subarray", "slug": "maximum-subarray", "pattern": "One pass", "patternGuessed": false, "first": "2026-12-03", "redos": ["2026-12-04"], "redoLater": false}, {"num": 136, "title": "Single Number", "slug": "single-number", "pattern": "One pass", "patternGuessed": false, "first": "2026-12-03", "redos": [], "redoLater": false}, {"num": 88, "title": "Merge Sorted Array", "slug": "merge-sorted-array", "pattern": "Two pointers", "patternGuessed": false, "first": "2026-12-04", "redos": [], "redoLater": false}, {"num": 202, "title": "Happy Number", "slug": "happy-number", "pattern": "Hashmaps and sets", "patternGuessed": false, "first": "2026-12-04", "redos": [], "redoLater": false}, {"num": 350, "title": "Intersection of Two Arrays II", "slug": "intersection-of-two-arrays-ii", "pattern": "Hashmaps and sets", "patternGuessed": false, "first": "2026-12-04", "redos": [], "redoLater": false}, {"num": 771, "title": "Jewels and Stones", "slug": "jewels-and-stones", "pattern": "Hashmaps and sets", "patternGuessed": false, "first": "2026-12-04", "redos": [], "redoLater": false}, {"num": 13, "title": "Roman to Integer", "slug": "roman-to-integer", "pattern": "Strings and numbers", "patternGuessed": false, "first": "2026-12-05", "redos": [], "redoLater": false}, {"num": 58, "title": "Length of Last Word", "slug": "length-of-last-word", "pattern": "Strings and numbers", "patternGuessed": false, "first": "2026-12-05", "redos": [], "redoLater": false}, {"num": 66, "title": "Plus One", "slug": "plus-one", "pattern": "Strings and numbers", "patternGuessed": false, "first": "2026-12-05", "redos": [], "redoLater": false}, {"num": 122, "title": "Best Time to Buy and Sell Stock II", "slug": "best-time-to-buy-and-sell-stock-ii", "pattern": "One pass", "patternGuessed": false, "first": "2026-12-05", "redos": [], "redoLater": true}, {"num": 347, "title": "Top K Frequent Elements", "slug": "top-k-frequent-elements", "pattern": "Hashmaps and sets", "patternGuessed": false, "first": "2026-12-05", "redos": [], "redoLater": true}, {"num": 205, "title": "Isomorphic Strings", "slug": "isomorphic-strings", "pattern": "Hashmaps and sets", "patternGuessed": false, "first": "2026-12-06", "redos": [], "redoLater": true}, {"num": 219, "title": "Contains Duplicate II", "slug": "contains-duplicate-ii", "pattern": "Hashmaps and sets", "patternGuessed": false, "first": "2026-12-06", "redos": [], "redoLater": true}, {"num": 383, "title": "Ransom Note", "slug": "ransom-note", "pattern": "Hashmaps and sets", "patternGuessed": false, "first": "2026-12-06", "redos": [], "redoLater": false}, {"num": 643, "title": "Maximum Average Subarray I", "slug": "maximum-average-subarray-i", "pattern": "Fixed window", "patternGuessed": false, "first": "2026-12-06", "redos": [], "redoLater": false}, {"num": 3, "title": "Longest Substring Without Repeating Characters", "slug": "longest-substring-without-repeating-characters", "pattern": "Variable window", "patternGuessed": false, "first": "2026-12-07", "redos": ["2026-12-09"], "redoLater": false}, {"num": 1343, "title": "Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold", "slug": "number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold", "pattern": "Fixed window", "patternGuessed": false, "first": "2026-12-07", "redos": [], "redoLater": false}, {"num": 1456, "title": "Maximum Number of Vowels in a Substring of Given Length", "slug": "maximum-number-of-vowels-in-a-substring-of-given-length", "pattern": "Fixed window", "patternGuessed": false, "first": "2026-12-07", "redos": ["2026-12-10"], "redoLater": false}, {"num": 303, "title": "Range Sum Query - Immutable", "slug": "range-sum-query-immutable", "pattern": "Prefix sums", "patternGuessed": false, "first": "2026-12-08", "redos": ["2026-12-10"], "redoLater": false}, {"num": 724, "title": "Find Pivot Index", "slug": "find-pivot-index", "pattern": "Prefix sums", "patternGuessed": false, "first": "2026-12-08", "redos": ["2026-12-10"], "redoLater": false}, {"num": 844, "title": "Backspace String Compare", "slug": "backspace-string-compare", "pattern": "Stack", "patternGuessed": false, "first": "2026-12-08", "redos": [], "redoLater": false}, {"num": 209, "title": "Minimum Size Subarray Sum", "slug": "minimum-size-subarray-sum", "pattern": "Variable window", "patternGuessed": false, "first": "2026-12-09", "redos": [], "redoLater": true}, {"num": 392, "title": "Is Subsequence", "slug": "is-subsequence", "pattern": "Two pointers", "patternGuessed": false, "first": "2026-12-09", "redos": [], "redoLater": false}, {"num": 1004, "title": "Max Consecutive Ones III", "slug": "max-consecutive-ones-iii", "pattern": "Variable window", "patternGuessed": false, "first": "2026-12-09", "redos": [], "redoLater": true}, {"num": 567, "title": "Permutation in String", "slug": "permutation-in-string", "pattern": "Fixed window", "patternGuessed": false, "first": "2026-12-10", "redos": [], "redoLater": true}, {"num": 1480, "title": "Running Sum of 1d Array", "slug": "running-sum-of-1d-array", "pattern": "Prefix sums", "patternGuessed": false, "first": "2026-12-10", "redos": [], "redoLater": false}, {"num": 1768, "title": "Merge Strings Alternately", "slug": "merge-strings-alternately", "pattern": "Two pointers", "patternGuessed": false, "first": "2026-12-10", "redos": [], "redoLater": false}], "mistakes": []};
+const FALLBACK_CONTENT = {"_readme": "Written by hand. work: tools built (body is HTML, run is a real terminal session). code: the API on each day. now, tools: the Now section. notes: one-line notes for the calendar readout. errata: mistakes carried over from before notes had a Show column; new ones come from the notes via data.json.", "work": [{"t": "Expense Tracker API", "from": "2026-12-07", "to": "2026-12-10", "stack": "FastAPI, Pydantic, SQLite", "code": true, "body": "<p>A small REST API to add, list, update and delete expenses. It started as a dictionary in memory on day 9, and by day 12 it kept its data in SQLite, validated every request and returned the right status codes.</p>\n  <h4>What it taught me</h4>\n  <ul><li>Open a connection per request and close it in <code>finally</code>, because FastAPI runs requests on different threads.</li><li>Use <code>?</code> placeholders in every query, never f-strings.</li><li>Check data twice: <code>Field(gt=0)</code> in Pydantic and <code>CHECK (amount &gt; 0)</code> in the table.</li></ul>", "run": "$ curl -X POST localhost:8000/expenses \\\n    -H \"Content-Type: application/json\" \\\n    -d '{\"item\": \"tea\", \"amount\": 20}'\n201 Created\n{\"id\": 1, \"item\": \"tea\", \"amount\": 20.0}\n\n$ curl localhost:8000/expenses/9\n404 {\"detail\": \"Expense not found\"}", "links": [["Repository", "https://github.com/kukganesh/expense-tracker-api"]], "pending": "Live demo once it's deployed"}, {"t": "SQLite expense CLI", "from": "2026-12-08", "to": "2026-12-08", "stack": "Python, sqlite3", "body": "<p>The same expense idea as a command-line tool, written to learn SQL on its own before mixing it with a web framework. About 100 lines: add, list, update, delete and total.</p>\n  <h4>What it taught me</h4>\n  <ul><li>Put each check in one helper, like <code>parse_id</code> and <code>parse_amount</code>.</li><li>Let the table reject bad data itself.</li><li>Duplicate rows came from running every statement on every run. One command per run fixed it.</li></ul>", "run": "> py sql_practice.py add tea 20\n[(1, 'tea', 20.0)]\n> py sql_practice.py total\n20.0\n> py sql_practice.py delete 7\nItem with the id:7 doesnt exist", "links": [["Source", "https://github.com/kukganesh/python-week2/tree/main/day10/sql_basics"]]}, {"t": "GitHub lookup", "from": "2026-12-06", "to": "2026-12-06", "stack": "requests, tabulate", "body": "<p>Two scripts against the GitHub REST API: one prints a user's profile, the other a table of their top five repositories by stars.</p>\n  <h4>What it taught me</h4>\n  <ul><li>Give every request a timeout; mine is 10 seconds.</li><li>Handle each failure on its own: a missing argument, a network error, 404, 500 and anything else.</li></ul>", "run": "> py repos.py kukganesh\n200 response successful\n> py repos.py\nUsage: py github_user.py <userName>\n> py repos.py not-a-user-404\nError 404 User Not found", "links": [["Source", "https://github.com/kukganesh/python-week2/tree/main/day8/http"]]}, {"t": "Expense Tracker CLI", "from": "2026-12-05", "to": "2026-12-05", "stack": "Python, csv, tabulate", "body": "<p>My first expense tracker: it records spending from the terminal into a CSV file and prints it as a table with the total.</p>\n  <h4>What it taught me</h4>\n  <ul><li>Check the amount is a number above zero before writing anything.</li><li>Write the CSV header only once, with <code>csv.DictWriter</code>.</li><li>Ask y/n before deleting data.</li></ul>", "run": "> py expense_tracker.py add tea 20.5\n> py expense_tracker.py add lunch 120\n> py expense_tracker.py list\n+------------+--------+----------+\n| date       | item   |   amount |\n+============+========+==========+\n| 2026-12-05 | tea    |     20.5 |\n| 2026-12-05 | lunch  |      120 |\n+------------+--------+----------+\nTotal is 140.50.", "links": [["Source", "https://github.com/GaneshKotyala/python-week1/tree/main/projects/Expense_Tracker"]]}, {"t": "File Organizer", "from": "2026-12-02", "to": "2026-12-04", "stack": "Python, pathlib", "body": "<p>Tidies a messy folder by moving each file into a subfolder for its type, using only the standard library.</p>\n  <h4>What it taught me</h4>\n  <ul><li>A pull request added a folder check, collision handling and a count of moved files.</li><li>Paths are harder than they look on Windows: backslashes, spaces, and an invisible character in a pasted path.</li></ul>", "run": "> py file_organizer.py \"E:/my_folder\"\nphoto1.jpg -> images\nphoto2.png -> images\nreport.pdf -> documents\nsong.mp3 -> audio\narchive.xyz -> other", "links": [["Source", "https://github.com/GaneshKotyala/python-week1/tree/main/projects/File_Organizer"]]}], "code": {"9": {"f": "day9/fastapi_intro/main.py", "w": "Day 9: data lives in a dictionary. Restart the server and it's gone.", "src": "expense_list = {}\nnext_id = 1\n\n@app.post(\"/expenses\" , status_code=201)\ndef expense_add(expense : ExpenseIn) :\n    global next_id\n    expense_list[next_id] = expense\n    new_id = next_id\n    next_id += 1"}, "10": {"f": "day10/sql_basics/sql_practice.py", "w": "Day 10: the table refuses a zero amount before any Python check runs.", "src": "cur.execute(\"\"\"\n    CREATE TABLE IF NOT EXISTS expenses (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        item TEXT NOT NULL,\n        amount REAL NOT NULL CHECK (amount > 0)\n    )\n\"\"\")"}, "11": {"f": "day11/expense_api/main.py, first version", "w": "Day 11: it works, but every endpoint opens its own connection and never closes it.", "src": "@app.get(\"/expenses/{id}\")\ndef getById(id : int) :\n    conn = sqlite3.connect(\"expenses.db\")\n    cur = conn.cursor()\n    cur.execute(\"SELECT * FROM expenses WHERE id = ?\" , (id,))\n    x = cur.fetchone()\n    if x :\n        return{\"Expense\" : x}"}, "12": {"f": "expense-tracker-api/main.py", "w": "Day 12: one helper, rows as JSON objects, and the connection always closed.", "src": "def get_conn():\n    conn = sqlite3.connect(DB_PATH)\n    conn.row_factory = sqlite3.Row\n    return conn\n\n@app.get(\"/expenses/{expense_id}\")\ndef getById(expense_id : int) :\n    conn = get_conn()\n    try :\n        cur = conn.cursor()\n        cur.execute(\"SELECT * FROM expenses WHERE id = ?\" , (expense_id,))\n        ...\n    finally:\n        conn.close()"}}, "now": [["Done", "Expense Tracker API on SQLite, with a README and its own repository."], ["This week", "Tests with pytest and FastAPI's <code>TestClient</code>, then deploy the API with a public link."], ["This week", "Cold redos of the sliding-window problems: #3, #209 and #1004."], ["Next", "PATCH from a JSON body, and a monthly summary endpoint."], ["Later", "A React frontend for the API."]], "tools": [["Using", "Python, FastAPI, Pydantic, SQL and SQLite, REST and HTTP, <code>requests</code>, Git and GitHub, data structures and algorithms"], ["Learning", "pytest, React"], ["Next", "Deployment, Docker"]], "notes": {"2026-11-29": "Wrote hello.py."}, "errata": [{"day": 12, "mistake": "#567: sorted every window to compare it with the pattern.", "fix": "Keep 26 letter counts, one in and one out per step."}, {"day": 11, "mistake": "A validation used `or`, so `item=tea&amount=0` passed.", "fix": "Each field gets its own check, and raises on its own."}, {"day": 11, "mistake": "Pushed `expenses.db` to git with `git add .`", "fix": "`git rm --cached`, then `*.db` in `.gitignore` before the first commit."}, {"day": 10, "mistake": "#724: `sum(nums[:i])` inside the loop. O(n²), and I wrote it twice.", "fix": "Compute the total once and carry a running left sum."}, {"day": 10, "mistake": "Wrote `is \"item\"` to compare strings.", "fix": "`==` compares values; `is` compares identity."}, {"day": 9, "mistake": "Renumbered ids after a delete, and lowered `next_id`.", "fix": "Ids are identities, not positions. Never reuse one."}, {"day": 9, "mistake": "`if amount and ...` let a zero through.", "fix": "`None` and `0` are different things: test `is not None`."}, {"day": 8, "mistake": "#219: stored the index as the key.", "fix": "The thing I look up is the key: `seen[nums[i]] = i`."}, {"day": 8, "mistake": "A correct #643 failed: LeetCode's \"Python\" is Python 2, where `51 / 4` is 12.", "fix": "Pick Python3, and check the setup before the algorithm."}, {"day": "Week 1", "mistake": "Named my file `emoji.py` and broke `import emoji`.", "fix": "Never name a file after a module I import."}]};
+{
+const load = (url, fallback) => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => fallback);
+Promise.all([load("data.json", FALLBACK_DATA), load("content.json", FALLBACK_CONTENT)]).then(([D, C]) => render(D, C));
+
+function render(D, C) {
+/* ======================= data, from the two files ======================= */
+const PLAN_START = D.plan.start, PLAN_WEEKS = D.plan.weeks, TODAY = D.today;
+const statusOf = p => p.redos.length ? `Redone ${p.redos.length}` : p.redoLater ? "Redo due" : "Done";
+const P = D.problems.map(p => [p.num, p.title || `Problem ${p.num}`, p.pattern, p.first, statusOf(p), p.slug]);
+const REDOS = {}; D.problems.forEach(p => p.redos.forEach(d => (REDOS[d] = REDOS[d] || []).push(p.num)));
+const COMMITS = D.commits;
+const SNAP = D.latest.map(c => [c.sha, c.message, c.repo, c.date]);
+const { work: WORK, code: CODE, now: NOW, tools: TOOLS } = C;
+const NOTES = C.notes || {};
+const ERRATA = [...(C.errata || []), ...(D.mistakes || [])];
+
+/* ======================= helpers ======================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const WDL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const short = d => `${d.getDate()} ${MON[d.getMonth()]}`;
+const long = d => `${WDL[d.getDay()]} ${d.getDate()} ${MONL[d.getMonth()]}`;
+const start = parse(PLAN_START), today = parse(TODAY);
+const dayNo = d => Math.round((d - start) / 864e5) + 1;
+const DAY = dayNo(today), TOTAL = PLAN_WEEKS * 7, WEEK = Math.ceil(DAY / 7);
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const plural = (n, w, ws) => `${n} ${n === 1 ? w : (ws || w + "s")}`;
+const NUMW = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"];
+const words = n => NUMW[n] || String(n);
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+const newByDay = {}; P.forEach(r => (newByDay[r[3]] = newByDay[r[3]] || []).push(r));
+const totalCommits = Object.values(COMMITS).reduce((a, b) => a + b, 0);
+const totalRedos = Object.values(REDOS).reduce((a, l) => a + l.length, 0);
+const practiceDays = new Set([...Object.keys(newByDay), ...Object.keys(REDOS)]).size;
+const builtOn = ds => WORK.filter(w => w.from <= ds && ds <= w.to).map(w => w.t);
+
+/* ======================= top line, hero ======================= */
+$("dDate").textContent = `${short(today)} ${today.getFullYear()}`;
+$("dDay").textContent = DAY;
+$("lede1").textContent = `I'm a third-year B.Tech student at IIIT Sri City, ${DAY} days into a four-month plan to learn backend development: Python first, then APIs and databases, then AI.`;
+$("colo").textContent = `Updated ${today.getDate()} ${MONL[today.getMonth()]} ${today.getFullYear()}, day ${DAY}`;
+/* show the resume link only if resume.pdf is really there */
+if (location.protocol.startsWith("http")) fetch("resume.pdf", { method: "HEAD" }).then(r => { if (r.ok) document.querySelectorAll("[data-resume]").forEach(a => a.hidden = false); }).catch(() => {});
+
+/* ======================= the plan calendar ======================= */
+const cal = $("cal");
+const end = addDays(start, TOTAL - 1);
+$("planWeek").textContent = `Week ${WEEK} of ${PLAN_WEEKS}`;
+$("planDates").textContent = `${short(start)} to ${short(end)}`;
+const cmax = Math.max(...Object.values(COMMITS));
+let html = `<span></span>`;
+for (let w = 0; w < PLAN_WEEKS; w++) {
+  const first = addDays(start, w * 7);
+  let label = w === 0 ? MON[first.getMonth()] : "";
+  for (let k = 0; k < 7; k++) { const d = addDays(first, k); if (d.getDate() === 1) label = MON[d.getMonth()]; }
+  html += `<span class="ml" style="grid-column:${w + 2};grid-row:1">${label}</span>`;
+}
+["S","M","T","W","T","F","S"].forEach((l, i) => { html += `<span class="wd" style="grid-column:1;grid-row:${i + 2}" aria-hidden="true">${l}</span>`; });
+for (let i = 0; i < TOTAL; i++) {
+  const d = addDays(start, i), ds = iso(d), col = Math.floor(i / 7) + 2, row = (i % 7) + 2, pos = `grid-column:${col};grid-row:${row}`;
+  if (i < DAY) {
+    const c = COMMITS[ds] || 0, t = c / cmax, pct = Math.round(26 + t * 74);
+    const n = (newByDay[ds] || []).length, r = (REDOS[ds] || []).length;
+    const lab = `${long(d)}, day ${i + 1}: ${plural(c, "commit")}${n ? ", " + plural(n, "new problem") : ""}${r ? ", " + plural(r, "redo") : ""}`;
+    html += `<button type="button" class="d past${i === DAY - 1 ? " today" : ""}" data-i="${i}" style="${pos};--tone:color-mix(in oklab,var(--blue) ${pct}%,var(--sheet));--toneink:${t > .45 ? "var(--paper)" : "var(--ink)"};transition-delay:${still ? 0 : 200 + i * 55}ms" aria-label="${esc(lab)}">${d.getDate()}</button>`;
+  } else {
+    html += `<span class="d fut" style="${pos}" aria-hidden="true">${d.getDate()}</span>`;
+  }
+}
+cal.innerHTML = html;
+cal.setAttribute("role", "group");
+cal.setAttribute("aria-label", `The plan: ${TOTAL} days from ${long(start)} to ${long(end)}. ${DAY} done so far.`);
+const readout = $("readout");
+const readDefault = `<b>Day ${DAY} of ${TOTAL}.</b> ${totalCommits} commits and ${P.length} LeetCode problems so far, every day since ${short(start)}. Point at a day to see what I did.`;
+readout.innerHTML = readDefault;
+function describe(i) {
+  const d = addDays(start, i), ds = iso(d), c = COMMITS[ds] || 0;
+  const n = newByDay[ds] || [], r = REDOS[ds] || [], built = builtOn(ds);
+  const parts = [];
+  parts.push(plural(c, "commit"));
+  if (n.length) parts.push(`${plural(n.length, "new problem")} (${n.map(x => "#" + x[0]).join(", ")})`);
+  if (r.length) parts.push(`${plural(r.length, "cold redo")} (${r.map(x => "#" + x).join(", ")})`);
+  let s = `<b>${long(d)}, day ${i + 1}.</b> ${cap(parts.join(", "))}.`;
+  if (built.length) s += ` Worked on the ${built.map(esc).join(" and the ")}.`;
+  if (NOTES[ds]) s += ` ${esc(NOTES[ds])}`;
+  return s;
+}
+const show = e => { const b = e.target.closest(".d.past"); if (b) readout.innerHTML = describe(+b.dataset.i); };
+cal.addEventListener("pointerover", show);
+cal.addEventListener("focusin", show);
+cal.addEventListener("click", show);
+cal.addEventListener("pointerleave", () => { if (!cal.contains(document.activeElement)) readout.innerHTML = readDefault; });
+cal.addEventListener("focusout", e => { if (!cal.contains(e.relatedTarget)) readout.innerHTML = readDefault; });
+const fill = () => cal.querySelectorAll(".d.past").forEach(b => b.classList.add("on"));
+if (still) fill(); else (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(fill)));
+
+/* ======================= work ======================= */
+function hiPy(src) {
+  let triple = false;
+  return src.split("\n").map(line => {
+    const e = esc(line);
+    if (triple || line.includes('"""')) { const was = triple; if ((line.match(/"""/g) || []).length % 2) triple = !triple; if (was) return `<span class="ts">${e}</span>`; const at = e.indexOf("&quot;&quot;&quot;"); return at < 0 ? e : e.slice(0, at) + `<span class="ts">${e.slice(at)}</span>`; }
+    return e.replace(/(&quot;(?:(?!&quot;).)*&quot;)|(#.*$)|\b(def|return|if|else|try|finally|class|global|raise|import|from|not|None|and|or)\b/g, (m, s, c, k) => s ? `<span class="ts">${s}</span>` : c ? `<span class="tc">${c}</span>` : `<span class="tk">${k}</span>`);
+  });
+}
+const hiTerm = src => src.split("\n").map(l => { if (/^[>$] /.test(l)) return `<span class="tp">${esc(l[0])}</span>${esc(l.slice(1))}`; if (/^\d{3}\b/.test(l)) return `<span class="to">${l.slice(0, 3)}</span>${esc(l.slice(3))}`; return esc(l); });
+const lines = arr => arr.map((l, i) => `<span class="ln" data-n="${i + 1}">${l || " "}</span>`).join("");
+const term = (title, run) => `<div class="term"><div class="tb"><span>${esc(title)}</span><span>Example run</span></div><pre>${lines(hiTerm(run))}</pre></div>`;
+$("workCount").textContent = `${words(WORK.length)} tools`.replace(/^./, c => c.toUpperCase());
+$("entries").innerHTML = WORK.map((w, i) => {
+  const a = dayNo(parse(w.from)), b = dayNo(parse(w.to));
+  const days = a === b ? `Day ${a}` : `Days ${a} to ${b}`;
+  const dates = w.from === w.to ? short(parse(w.from)) : `${parse(w.from).getDate()} to ${short(parse(w.to))}`;
+  const links = `<p class="links">${w.links.map(l => `<a href="${l[1]}">${esc(l[0])}</a>`).join("")}${w.pending ? `<span class="pending">${esc(w.pending)}</span>` : ""}</p>`;
+  const right = w.code
+    ? `<div class="tabs" role="tablist" aria-label="The API on each day">${[9, 10, 11, 12].map(d => `<button type="button" role="tab" aria-selected="${d === 12}" data-d="${d}">Day ${d}</button>`).join("")}</div><div class="term num" data-code></div><p class="cap" data-cap></p>`
+    : term("terminal", w.run);
+  const extra = w.code ? `<div class="small-term">${term("terminal", w.run)}</div>` : "";
+  return `<article class="row entry" aria-labelledby="w${i}"><div class="mg"><b>${days}</b>${dates}</div><div class="ct"><h3 id="w${i}">${esc(w.t)}</h3><p class="stack">${esc(w.stack)}</p><div class="ebody"><div class="txt">${w.body}${links}${extra}</div><div>${right}</div></div></div></article>`;
+}).join("");
+function showCode(wrap, d) {
+  const c = CODE[d], box = wrap.querySelector("[data-code]");
+  box.innerHTML = `<div class="tb"><span>${esc(c.f)}</span><span>Day ${d}</span></div><pre>${lines(hiPy(c.src))}</pre>`;
+  wrap.querySelector("[data-cap]").textContent = c.w;
+  wrap.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", String(+b.dataset.d === d)));
+}
+document.querySelectorAll("[data-code]").forEach(b => showCode(b.parentElement, 12));
+$("entries").addEventListener("click", e => { const t = e.target.closest(".tabs button"); if (t) showCode(t.closest(".tabs").parentElement, +t.dataset.d); });
+$("entries").addEventListener("keydown", e => {
+  const t = e.target.closest(".tabs button"); if (!t || !["ArrowLeft","ArrowRight"].includes(e.key)) return;
+  const all = [...t.parentElement.children], j = (all.indexOf(t) + (e.key === "ArrowRight" ? 1 : -1) + all.length) % all.length;
+  all[j].focus(); all[j].click();
+});
+
+/* ======================= practice ======================= */
+$("prCount").textContent = `${P.length} problems`;
+$("prIntro").textContent = `${P.length} problems in ${words(practiceDays)} days. ${cap(words(totalRedos))} times I went back to an old problem and solved it again from a blank file, to check the pattern had stuck.`;
+const counts = {}; P.forEach(r => counts[r[2]] = (counts[r[2]] || 0) + 1);
+const groups = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b));
+let active = null, all = false;
+const LIMIT = 12;
+$("filters").innerHTML = `<button type="button" data-g="" aria-pressed="true">All <span>${P.length}</span></button>` + groups.map(g => `<button type="button" data-g="${esc(g)}" aria-pressed="false">${esc(g)} <span>${counts[g]}</span></button>`).join("");
+const TIMES = ["twice","three times","four times","five times","six times"];
+const status = s => s === "Done" ? ["", "Solved"] : s === "Redo due" ? ["due", "Redo planned"] : ["again", "Solved " + (TIMES[+s.split(" ")[1] - 1] || `${+s.split(" ")[1] + 1} times`)];
+function render() {
+  const list = P.filter(r => !active || r[2] === active).sort((a, b) => a[3] < b[3] ? 1 : a[3] > b[3] ? -1 : 0);
+  const shown = all || active ? list : list.slice(0, LIMIT);
+  $("rows").innerHTML = shown.map(r => { const s = status(r[4]); return `<tr><td class="n">${r[0]}</td><td>${r[5] ? `<a class="pt-link" href="https://leetcode.com/problems/${esc(r[5])}/">${esc(r[1])}</a>` : esc(r[1])}</td><td class="pt">${esc(r[2])}</td><td class="dt">${short(parse(r[3]))}</td><td><span class="st ${s[0]}">${s[1]}</span></td></tr>`; }).join("");
+  const btn = $("showAll");
+  btn.hidden = !!active || list.length <= LIMIT;
+  btn.textContent = all ? `Show the latest ${LIMIT}` : `Show all ${P.length}`;
+  $("filters").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.g || null) === active)));
+}
+$("filters").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; active = b.dataset.g || null; render(); });
+$("showAll").addEventListener("click", () => { all = !all; render(); });
+render();
+
+/* ======================= mistakes ======================= */
+const md = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+const rank = d => typeof d === "number" ? d : 0;
+$("errs").innerHTML = ERRATA.slice().sort((a, b) => rank(b.day) - rank(a.day)).map(e => `<li><span class="mg">${typeof e.day === "number" ? "Day " + e.day : esc(e.day)}</span><div><p class="wrong"><span class="vh">Mistake: </span><s>${md(e.mistake)}</s></p><p class="right"><span class="vh">Fix: </span>${md(e.fix)}</p></div></li>`).join("");
+
+/* ======================= now ======================= */
+$("nowWeek").textContent = `Week ${WEEK}`;
+$("nowList").innerHTML = NOW.map(n => `<li class="${n[0] === "Done" ? "done" : ""}"><span>${esc(n[0])}</span><span>${n[1]}</span></li>`).join("");
+$("toolList").innerHTML = TOOLS.map(n => `<li><span>${esc(n[0])}</span><span>${n[1]}</span></li>`).join("");
+const cl = $("cl"), cst = $("cst");
+const when = s => { const d = new Date(s); return isNaN(d) ? "" : short(d); };
+const commitList = l => { cl.innerHTML = l.map(c => `<li><span class="sha">${esc(c[0])}</span><span class="msg">${esc(c[1])}</span><span class="meta">${esc(c[2])}, ${esc(when(c[3]))}</span></li>`).join(""); };
+commitList(SNAP);
+const gen = new Date(D.generated);
+cst.textContent = isNaN(gen) ? "" : `Updated every night; last on ${short(gen)} at ${gen.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false })} IST.`;
+}
+}
+</script>
+</body>
+</html>

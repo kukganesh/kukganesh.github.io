@@ -1,0 +1,190 @@
+{
+ "_readme": "Written by hand. work: tools built (body is HTML, run is a real terminal session). code: the API on each day. now, tools: the Now section. notes: one-line notes for the calendar readout. errata: mistakes carried over from before notes had a Show column; new ones come from the notes via data.json.",
+ "work": [
+  {
+   "t": "Expense Tracker API",
+   "from": "2026-12-07",
+   "to": "2026-12-10",
+   "stack": "FastAPI, Pydantic, SQLite",
+   "code": true,
+   "body": "<p>A small REST API to add, list, update and delete expenses. It started as a dictionary in memory on day 9, and by day 12 it kept its data in SQLite, validated every request and returned the right status codes.</p>\n  <h4>What it taught me</h4>\n  <ul><li>Open a connection per request and close it in <code>finally</code>, because FastAPI runs requests on different threads.</li><li>Use <code>?</code> placeholders in every query, never f-strings.</li><li>Check data twice: <code>Field(gt=0)</code> in Pydantic and <code>CHECK (amount &gt; 0)</code> in the table.</li></ul>",
+   "run": "$ curl -X POST localhost:8000/expenses \\\n    -H \"Content-Type: application/json\" \\\n    -d '{\"item\": \"tea\", \"amount\": 20}'\n201 Created\n{\"id\": 1, \"item\": \"tea\", \"amount\": 20.0}\n\n$ curl localhost:8000/expenses/9\n404 {\"detail\": \"Expense not found\"}",
+   "links": [
+    [
+     "Repository",
+     "https://github.com/kukganesh/expense-tracker-api"
+    ]
+   ],
+   "pending": "Live demo once it's deployed"
+  },
+  {
+   "t": "SQLite expense CLI",
+   "from": "2026-12-08",
+   "to": "2026-12-08",
+   "stack": "Python, sqlite3",
+   "body": "<p>The same expense idea as a command-line tool, written to learn SQL on its own before mixing it with a web framework. About 100 lines: add, list, update, delete and total.</p>\n  <h4>What it taught me</h4>\n  <ul><li>Put each check in one helper, like <code>parse_id</code> and <code>parse_amount</code>.</li><li>Let the table reject bad data itself.</li><li>Duplicate rows came from running every statement on every run. One command per run fixed it.</li></ul>",
+   "run": "> py sql_practice.py add tea 20\n[(1, 'tea', 20.0)]\n> py sql_practice.py total\n20.0\n> py sql_practice.py delete 7\nItem with the id:7 doesnt exist",
+   "links": [
+    [
+     "Source",
+     "https://github.com/kukganesh/python-week2/tree/main/day10/sql_basics"
+    ]
+   ]
+  },
+  {
+   "t": "GitHub lookup",
+   "from": "2026-12-06",
+   "to": "2026-12-06",
+   "stack": "requests, tabulate",
+   "body": "<p>Two scripts against the GitHub REST API: one prints a user's profile, the other a table of their top five repositories by stars.</p>\n  <h4>What it taught me</h4>\n  <ul><li>Give every request a timeout; mine is 10 seconds.</li><li>Handle each failure on its own: a missing argument, a network error, 404, 500 and anything else.</li></ul>",
+   "run": "> py repos.py kukganesh\n200 response successful\n> py repos.py\nUsage: py github_user.py <userName>\n> py repos.py not-a-user-404\nError 404 User Not found",
+   "links": [
+    [
+     "Source",
+     "https://github.com/kukganesh/python-week2/tree/main/day8/http"
+    ]
+   ]
+  },
+  {
+   "t": "Expense Tracker CLI",
+   "from": "2026-12-05",
+   "to": "2026-12-05",
+   "stack": "Python, csv, tabulate",
+   "body": "<p>My first expense tracker: it records spending from the terminal into a CSV file and prints it as a table with the total.</p>\n  <h4>What it taught me</h4>\n  <ul><li>Check the amount is a number above zero before writing anything.</li><li>Write the CSV header only once, with <code>csv.DictWriter</code>.</li><li>Ask y/n before deleting data.</li></ul>",
+   "run": "> py expense_tracker.py add tea 20.5\n> py expense_tracker.py add lunch 120\n> py expense_tracker.py list\n+------------+--------+----------+\n| date       | item   |   amount |\n+============+========+==========+\n| 2026-12-05 | tea    |     20.5 |\n| 2026-12-05 | lunch  |      120 |\n+------------+--------+----------+\nTotal is 140.50.",
+   "links": [
+    [
+     "Source",
+     "https://github.com/GaneshKotyala/python-week1/tree/main/projects/Expense_Tracker"
+    ]
+   ]
+  },
+  {
+   "t": "File Organizer",
+   "from": "2026-12-02",
+   "to": "2026-12-04",
+   "stack": "Python, pathlib",
+   "body": "<p>Tidies a messy folder by moving each file into a subfolder for its type, using only the standard library.</p>\n  <h4>What it taught me</h4>\n  <ul><li>A pull request added a folder check, collision handling and a count of moved files.</li><li>Paths are harder than they look on Windows: backslashes, spaces, and an invisible character in a pasted path.</li></ul>",
+   "run": "> py file_organizer.py \"E:/my_folder\"\nphoto1.jpg -> images\nphoto2.png -> images\nreport.pdf -> documents\nsong.mp3 -> audio\narchive.xyz -> other",
+   "links": [
+    [
+     "Source",
+     "https://github.com/GaneshKotyala/python-week1/tree/main/projects/File_Organizer"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "9": {
+   "f": "day9/fastapi_intro/main.py",
+   "w": "Day 9: data lives in a dictionary. Restart the server and it's gone.",
+   "src": "expense_list = {}\nnext_id = 1\n\n@app.post(\"/expenses\" , status_code=201)\ndef expense_add(expense : ExpenseIn) :\n    global next_id\n    expense_list[next_id] = expense\n    new_id = next_id\n    next_id += 1"
+  },
+  "10": {
+   "f": "day10/sql_basics/sql_practice.py",
+   "w": "Day 10: the table refuses a zero amount before any Python check runs.",
+   "src": "cur.execute(\"\"\"\n    CREATE TABLE IF NOT EXISTS expenses (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        item TEXT NOT NULL,\n        amount REAL NOT NULL CHECK (amount > 0)\n    )\n\"\"\")"
+  },
+  "11": {
+   "f": "day11/expense_api/main.py, first version",
+   "w": "Day 11: it works, but every endpoint opens its own connection and never closes it.",
+   "src": "@app.get(\"/expenses/{id}\")\ndef getById(id : int) :\n    conn = sqlite3.connect(\"expenses.db\")\n    cur = conn.cursor()\n    cur.execute(\"SELECT * FROM expenses WHERE id = ?\" , (id,))\n    x = cur.fetchone()\n    if x :\n        return{\"Expense\" : x}"
+  },
+  "12": {
+   "f": "expense-tracker-api/main.py",
+   "w": "Day 12: one helper, rows as JSON objects, and the connection always closed.",
+   "src": "def get_conn():\n    conn = sqlite3.connect(DB_PATH)\n    conn.row_factory = sqlite3.Row\n    return conn\n\n@app.get(\"/expenses/{expense_id}\")\ndef getById(expense_id : int) :\n    conn = get_conn()\n    try :\n        cur = conn.cursor()\n        cur.execute(\"SELECT * FROM expenses WHERE id = ?\" , (expense_id,))\n        ...\n    finally:\n        conn.close()"
+  }
+ },
+ "now": [
+  [
+   "Done",
+   "Expense Tracker API on SQLite, with a README and its own repository."
+  ],
+  [
+   "This week",
+   "Tests with pytest and FastAPI's <code>TestClient</code>, then deploy the API with a public link."
+  ],
+  [
+   "This week",
+   "Cold redos of the sliding-window problems: #3, #209 and #1004."
+  ],
+  [
+   "Next",
+   "PATCH from a JSON body, and a monthly summary endpoint."
+  ],
+  [
+   "Later",
+   "A React frontend for the API."
+  ]
+ ],
+ "tools": [
+  [
+   "Using",
+   "Python, FastAPI, Pydantic, SQL and SQLite, REST and HTTP, <code>requests</code>, Git and GitHub, data structures and algorithms"
+  ],
+  [
+   "Learning",
+   "pytest, React"
+  ],
+  [
+   "Next",
+   "Deployment, Docker"
+  ]
+ ],
+ "notes": {
+  "2026-11-29": "Wrote hello.py."
+ },
+ "errata": [
+  {
+   "day": 12,
+   "mistake": "#567: sorted every window to compare it with the pattern.",
+   "fix": "Keep 26 letter counts, one in and one out per step."
+  },
+  {
+   "day": 11,
+   "mistake": "A validation used `or`, so `item=tea&amount=0` passed.",
+   "fix": "Each field gets its own check, and raises on its own."
+  },
+  {
+   "day": 11,
+   "mistake": "Pushed `expenses.db` to git with `git add .`",
+   "fix": "`git rm --cached`, then `*.db` in `.gitignore` before the first commit."
+  },
+  {
+   "day": 10,
+   "mistake": "#724: `sum(nums[:i])` inside the loop. O(n²), and I wrote it twice.",
+   "fix": "Compute the total once and carry a running left sum."
+  },
+  {
+   "day": 10,
+   "mistake": "Wrote `is \"item\"` to compare strings.",
+   "fix": "`==` compares values; `is` compares identity."
+  },
+  {
+   "day": 9,
+   "mistake": "Renumbered ids after a delete, and lowered `next_id`.",
+   "fix": "Ids are identities, not positions. Never reuse one."
+  },
+  {
+   "day": 9,
+   "mistake": "`if amount and ...` let a zero through.",
+   "fix": "`None` and `0` are different things: test `is not None`."
+  },
+  {
+   "day": 8,
+   "mistake": "#219: stored the index as the key.",
+   "fix": "The thing I look up is the key: `seen[nums[i]] = i`."
+  },
+  {
+   "day": 8,
+   "mistake": "A correct #643 failed: LeetCode's \"Python\" is Python 2, where `51 / 4` is 12.",
+   "fix": "Pick Python3, and check the setup before the algorithm."
+  },
+  {
+   "day": "Week 1",
+   "mistake": "Named my file `emoji.py` and broke `import emoji`.",
+   "fix": "Never name a file after a module I import."
+  }
+ ]
+}

@@ -1,0 +1,532 @@
+{
+ "generated": "2026-12-10T23:26:06+05:30",
+ "today": "2026-12-10",
+ "plan": {
+  "start": "2026-11-29",
+  "weeks": 17
+ },
+ "commits": {
+  "2026-11-29": 7,
+  "2026-11-30": 10,
+  "2026-12-01": 5,
+  "2026-12-02": 5,
+  "2026-12-03": 4,
+  "2026-12-04": 13,
+  "2026-12-05": 5,
+  "2026-12-06": 12,
+  "2026-12-07": 7,
+  "2026-12-08": 4,
+  "2026-12-09": 4,
+  "2026-12-10": 10
+ },
+ "latest": [
+  {
+   "sha": "ae1815c",
+   "message": "Add problem 4 to Problems_List.md",
+   "repo": "python-week2",
+   "date": "2026-12-10T23:21:01+05:30"
+  },
+  {
+   "sha": "5f76ef9",
+   "message": "update readme",
+   "repo": "expense-tracker-api",
+   "date": "2026-12-10T22:31:20+05:30"
+  },
+  {
+   "sha": "8a5a86e",
+   "message": "Update README for the standalone repo",
+   "repo": "expense-tracker-api",
+   "date": "2026-12-10T21:38:35+05:30"
+  },
+  {
+   "sha": "c744055",
+   "message": "Expense tracker API with FastAPI and SQLite",
+   "repo": "expense-tracker-api",
+   "date": "2026-12-10T21:35:56+05:30"
+  },
+  {
+   "sha": "008d5bf",
+   "message": "add day12 notes",
+   "repo": "python-week2",
+   "date": "2026-12-10T19:05:49+05:30"
+  }
+ ],
+ "problems": [
+  {
+   "num": 1,
+   "title": "Two Sum",
+   "slug": "two-sum",
+   "pattern": "Hashmaps and sets",
+   "patternGuessed": false,
+   "first": "2026-11-30",
+   "redos": [
+    "2026-12-06"
+   ],
+   "redoLater": false
+  },
+  {
+   "num": 49,
+   "title": "Group Anagrams",
+   "slug": "group-anagrams",
+   "pattern": "Hashmaps and sets",
+   "patternGuessed": false,
+   "first": "2026-11-30",
+   "redos": [
+    "2026-12-06"
+   ],
+   "redoLater": false
+  },
+  {
+   "num": 121,
+   "title": "Best Time to Buy and Sell Stock",
+   "slug": "best-time-to-buy-and-sell-stock",
+   "pattern": "One pass",
+   "patternGuessed": false,
+   "first": "2026-11-30",
+   "redos": [
+    "2026-12-07"
+   ],
+   "redoLater": false
+  },
+  {
+   "num": 125,
+   "title": "Valid Palindrome",
+   "slug": "valid-palindrome",
+   "pattern": "Two pointers",
+   "patternGuessed": false,
+   "first": "2026-11-30",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 242,
+   "title": "Valid Anagram",
+   "slug": "valid-anagram",
+   "pattern": "Hashmaps and sets",
+   "patternGuessed": false,
+   "first": "2026-11-30",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 26,
+   "title": "Remove Duplicates from Sorted Array",
+   "slug": "remove-duplicates-from-sorted-array",
+   "pattern": "Two pointers",
+   "patternGuessed": false,
+   "first": "2026-12-01",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 169,
+   "title": "Majority Element",
+   "slug": "majority-element",
+   "pattern": "Hashmaps and sets",
+   "patternGuessed": false,
+   "first": "2026-12-01",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 268,
+   "title": "Missing Number",
+   "slug": "missing-number",
+   "pattern": "One pass",
+   "patternGuessed": false,
+   "first": "2026-12-01",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 283,
+   "title": "Move Zeroes",
+   "slug": "move-zeroes",
+   "pattern": "Two pointers",
+   "patternGuessed": false,
+   "first": "2026-12-01",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 344,
+   "title": "Reverse String",
+   "slug": "reverse-string",
+   "pattern": "Two pointers",
+   "patternGuessed": false,
+   "first": "2026-12-01",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 387,
+   "title": "First Unique Character in a String",
+   "slug": "first-unique-character-in-a-string",
+   "pattern": "Hashmaps and sets",
+   "patternGuessed": false,
+   "first": "2026-12-01",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 9,
+   "title": "Palindrome Number",
+   "slug": "palindrome-number",
+   "pattern": "Strings and numbers",
+   "patternGuessed": false,
+   "first": "2026-12-02",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 11,
+   "title": "Container With Most Water",
+   "slug": "container-with-most-water",
+   "pattern": "Two pointers",
+   "patternGuessed": false,
+   "first": "2026-12-02",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 14,
+   "title": "Longest Common Prefix",
+   "slug": "longest-common-prefix",
+   "pattern": "Strings and numbers",
+   "patternGuessed": false,
+   "first": "2026-12-02",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 20,
+   "title": "Valid Parentheses",
+   "slug": "valid-parentheses",
+   "pattern": "Stack",
+   "patternGuessed": false,
+   "first": "2026-12-02",
+   "redos": [
+    "2026-12-03",
+    "2026-12-08"
+   ],
+   "redoLater": false
+  },
+  {
+   "num": 167,
+   "title": "Two Sum II - Input Array Is Sorted",
+   "slug": "two-sum-ii-input-array-is-sorted",
+   "pattern": "Two pointers",
+   "patternGuessed": false,
+   "first": "2026-12-02",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 704,
+   "title": "Binary Search",
+   "slug": "binary-search",
+   "pattern": "Binary search",
+   "patternGuessed": false,
+   "first": "2026-12-02",
+   "redos": [
+    "2026-12-05"
+   ],
+   "redoLater": false
+  },
+  {
+   "num": 35,
+   "title": "Search Insert Position",
+   "slug": "search-insert-position",
+   "pattern": "Binary search",
+   "patternGuessed": false,
+   "first": "2026-12-03",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 53,
+   "title": "Maximum Subarray",
+   "slug": "maximum-subarray",
+   "pattern": "One pass",
+   "patternGuessed": false,
+   "first": "2026-12-03",
+   "redos": [
+    "2026-12-04"
+   ],
+   "redoLater": false
+  },
+  {
+   "num": 136,
+   "title": "Single Number",
+   "slug": "single-number",
+   "pattern": "One pass",
+   "patternGuessed": false,
+   "first": "2026-12-03",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 88,
+   "title": "Merge Sorted Array",
+   "slug": "merge-sorted-array",
+   "pattern": "Two pointers",
+   "patternGuessed": false,
+   "first": "2026-12-04",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 202,
+   "title": "Happy Number",
+   "slug": "happy-number",
+   "pattern": "Hashmaps and sets",
+   "patternGuessed": false,
+   "first": "2026-12-04",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 350,
+   "title": "Intersection of Two Arrays II",
+   "slug": "intersection-of-two-arrays-ii",
+   "pattern": "Hashmaps and sets",
+   "patternGuessed": false,
+   "first": "2026-12-04",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 771,
+   "title": "Jewels and Stones",
+   "slug": "jewels-and-stones",
+   "pattern": "Hashmaps and sets",
+   "patternGuessed": false,
+   "first": "2026-12-04",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 13,
+   "title": "Roman to Integer",
+   "slug": "roman-to-integer",
+   "pattern": "Strings and numbers",
+   "patternGuessed": false,
+   "first": "2026-12-05",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 58,
+   "title": "Length of Last Word",
+   "slug": "length-of-last-word",
+   "pattern": "Strings and numbers",
+   "patternGuessed": false,
+   "first": "2026-12-05",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 66,
+   "title": "Plus One",
+   "slug": "plus-one",
+   "pattern": "Strings and numbers",
+   "patternGuessed": false,
+   "first": "2026-12-05",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 122,
+   "title": "Best Time to Buy and Sell Stock II",
+   "slug": "best-time-to-buy-and-sell-stock-ii",
+   "pattern": "One pass",
+   "patternGuessed": false,
+   "first": "2026-12-05",
+   "redos": [],
+   "redoLater": true
+  },
+  {
+   "num": 347,
+   "title": "Top K Frequent Elements",
+   "slug": "top-k-frequent-elements",
+   "pattern": "Hashmaps and sets",
+   "patternGuessed": false,
+   "first": "2026-12-05",
+   "redos": [],
+   "redoLater": true
+  },
+  {
+   "num": 205,
+   "title": "Isomorphic Strings",
+   "slug": "isomorphic-strings",
+   "pattern": "Hashmaps and sets",
+   "patternGuessed": false,
+   "first": "2026-12-06",
+   "redos": [],
+   "redoLater": true
+  },
+  {
+   "num": 219,
+   "title": "Contains Duplicate II",
+   "slug": "contains-duplicate-ii",
+   "pattern": "Hashmaps and sets",
+   "patternGuessed": false,
+   "first": "2026-12-06",
+   "redos": [],
+   "redoLater": true
+  },
+  {
+   "num": 383,
+   "title": "Ransom Note",
+   "slug": "ransom-note",
+   "pattern": "Hashmaps and sets",
+   "patternGuessed": false,
+   "first": "2026-12-06",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 643,
+   "title": "Maximum Average Subarray I",
+   "slug": "maximum-average-subarray-i",
+   "pattern": "Fixed window",
+   "patternGuessed": false,
+   "first": "2026-12-06",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 3,
+   "title": "Longest Substring Without Repeating Characters",
+   "slug": "longest-substring-without-repeating-characters",
+   "pattern": "Variable window",
+   "patternGuessed": false,
+   "first": "2026-12-07",
+   "redos": [
+    "2026-12-09"
+   ],
+   "redoLater": false
+  },
+  {
+   "num": 1343,
+   "title": "Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold",
+   "slug": "number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold",
+   "pattern": "Fixed window",
+   "patternGuessed": false,
+   "first": "2026-12-07",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 1456,
+   "title": "Maximum Number of Vowels in a Substring of Given Length",
+   "slug": "maximum-number-of-vowels-in-a-substring-of-given-length",
+   "pattern": "Fixed window",
+   "patternGuessed": false,
+   "first": "2026-12-07",
+   "redos": [
+    "2026-12-10"
+   ],
+   "redoLater": false
+  },
+  {
+   "num": 303,
+   "title": "Range Sum Query - Immutable",
+   "slug": "range-sum-query-immutable",
+   "pattern": "Prefix sums",
+   "patternGuessed": false,
+   "first": "2026-12-08",
+   "redos": [
+    "2026-12-10"
+   ],
+   "redoLater": false
+  },
+  {
+   "num": 724,
+   "title": "Find Pivot Index",
+   "slug": "find-pivot-index",
+   "pattern": "Prefix sums",
+   "patternGuessed": false,
+   "first": "2026-12-08",
+   "redos": [
+    "2026-12-10"
+   ],
+   "redoLater": false
+  },
+  {
+   "num": 844,
+   "title": "Backspace String Compare",
+   "slug": "backspace-string-compare",
+   "pattern": "Stack",
+   "patternGuessed": false,
+   "first": "2026-12-08",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 209,
+   "title": "Minimum Size Subarray Sum",
+   "slug": "minimum-size-subarray-sum",
+   "pattern": "Variable window",
+   "patternGuessed": false,
+   "first": "2026-12-09",
+   "redos": [],
+   "redoLater": true
+  },
+  {
+   "num": 392,
+   "title": "Is Subsequence",
+   "slug": "is-subsequence",
+   "pattern": "Two pointers",
+   "patternGuessed": false,
+   "first": "2026-12-09",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 1004,
+   "title": "Max Consecutive Ones III",
+   "slug": "max-consecutive-ones-iii",
+   "pattern": "Variable window",
+   "patternGuessed": false,
+   "first": "2026-12-09",
+   "redos": [],
+   "redoLater": true
+  },
+  {
+   "num": 567,
+   "title": "Permutation in String",
+   "slug": "permutation-in-string",
+   "pattern": "Fixed window",
+   "patternGuessed": false,
+   "first": "2026-12-10",
+   "redos": [],
+   "redoLater": true
+  },
+  {
+   "num": 1480,
+   "title": "Running Sum of 1d Array",
+   "slug": "running-sum-of-1d-array",
+   "pattern": "Prefix sums",
+   "patternGuessed": false,
+   "first": "2026-12-10",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 1768,
+   "title": "Merge Strings Alternately",
+   "slug": "merge-strings-alternately",
+   "pattern": "Two pointers",
+   "patternGuessed": false,
+   "first": "2026-12-10",
+   "redos": [],
+   "redoLater": false
+  }
+ ],
+ "mistakes": [],
+ "warnings": [
+  "couldn't list kukganesh's repos (HTTP Error 403: Forbidden); using the known list",
+  "couldn't list GaneshKotyala's repos (HTTP Error 403: Forbidden); using the known list"
+ ]
+}
