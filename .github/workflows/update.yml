@@ -1,0 +1,49 @@
+name: Update data and deploy
+
+on:
+  schedule:
+    - cron: "0 18 * * *"     # 18:00 UTC = 23:30 IST, every night
+  workflow_dispatch:          # the "Run workflow" button on the Actions tab
+  push:
+    branches: [main]          # a normal push only redeploys the site
+
+permissions:
+  contents: write             # commit data.json
+  pages: write                # deploy to GitHub Pages
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Rebuild data.json from the practice repos
+        if: github.event_name != 'push'
+        run: python3 scripts/update_data.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit data.json if it changed
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json scripts/state.json
+          git diff --cached --quiet || { git commit -m "Update data" && git push; }
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+
+      - id: deployment
+        uses: actions/deploy-pages@v5
