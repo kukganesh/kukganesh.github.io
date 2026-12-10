@@ -35,6 +35,7 @@ DATASET_URL = "https://raw.githubusercontent.com/Zanger67/leetcode-question-data
 LEETCODE_GRAPHQL = "https://leetcode.com/graphql"
 
 IST = timezone(timedelta(hours=5, minutes=30))
+DAY_ENDS_AT = 4                          # a "day" runs to 4 am IST, so late-night work counts to the day before
 ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data.json"
 STATE_FILE = ROOT / "scripts" / "state.json"
@@ -46,6 +47,11 @@ def warn(msg):
     warnings.append(msg)
     # "::warning::" shows up as an annotation on the GitHub Actions run
     print(f"::warning::{msg}" if os.environ.get("GITHUB_ACTIONS") else f"warning: {msg}")
+
+
+def work_day(moment):
+    """The date a moment counts toward: before 4 am IST it still belongs to the previous day."""
+    return (moment.astimezone(IST) - timedelta(hours=DAY_ENDS_AT)).date()
 
 
 def plan_date(day_number):
@@ -113,9 +119,9 @@ def read_commits(cloned):
             if author.endswith("[bot]"):
                 continue
             moment = datetime.fromisoformat(when).astimezone(IST)
-            if moment.date() < PLAN_START:
+            if work_day(moment) < PLAN_START:
                 continue
-            key = moment.date().isoformat()
+            key = work_day(moment).isoformat()
             per_day[key] = per_day.get(key, 0) + 1
             everything.append({"sha": sha[:7], "message": subject, "repo": name, "date": moment.isoformat()})
     everything.sort(key=lambda c: c["date"], reverse=True)
@@ -297,7 +303,7 @@ def main():
     now = datetime.now(IST)
     out = {
         "generated": now.isoformat(timespec="seconds"),
-        "today": now.date().isoformat(),
+        "today": work_day(now).isoformat(),
         "plan": {"start": PLAN_START.isoformat(), "weeks": PLAN_WEEKS},
     }
 
