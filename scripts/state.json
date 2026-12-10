@@ -1,0 +1,463 @@
+{
+ "patterns": {
+  "1": "Hashmaps and sets",
+  "1004": "Variable window",
+  "11": "Two pointers",
+  "121": "One pass",
+  "122": "One pass",
+  "125": "Two pointers",
+  "13": "Strings and numbers",
+  "1343": "Fixed window",
+  "136": "One pass",
+  "14": "Strings and numbers",
+  "1456": "Fixed window",
+  "1480": "Prefix sums",
+  "167": "Two pointers",
+  "169": "Hashmaps and sets",
+  "1768": "Two pointers",
+  "20": "Stack",
+  "202": "Hashmaps and sets",
+  "205": "Hashmaps and sets",
+  "209": "Variable window",
+  "219": "Hashmaps and sets",
+  "242": "Hashmaps and sets",
+  "26": "Two pointers",
+  "268": "One pass",
+  "283": "Two pointers",
+  "3": "Variable window",
+  "303": "Prefix sums",
+  "344": "Two pointers",
+  "347": "Hashmaps and sets",
+  "35": "Binary search",
+  "350": "Hashmaps and sets",
+  "383": "Hashmaps and sets",
+  "387": "Hashmaps and sets",
+  "392": "Two pointers",
+  "49": "Hashmaps and sets",
+  "53": "One pass",
+  "567": "Fixed window",
+  "58": "Strings and numbers",
+  "643": "Fixed window",
+  "66": "Strings and numbers",
+  "704": "Binary search",
+  "724": "Prefix sums",
+  "771": "Hashmaps and sets",
+  "844": "Stack",
+  "88": "Two pointers",
+  "9": "Strings and numbers"
+ },
+ "redoLater": {
+  "1004": "2026-12-09",
+  "122": "2026-12-05",
+  "205": "2026-12-06",
+  "209": "2026-12-09",
+  "219": "2026-12-06",
+  "347": "2026-12-05",
+  "567": "2026-12-10"
+ },
+ "titles": {
+  "1": {
+   "slug": "two-sum",
+   "tags": [
+    "Array",
+    "Hash Table"
+   ],
+   "title": "Two Sum"
+  },
+  "1004": {
+   "slug": "max-consecutive-ones-iii",
+   "tags": [
+    "Array",
+    "Binary Search",
+    "Sliding Window",
+    "Prefix Sum"
+   ],
+   "title": "Max Consecutive Ones III"
+  },
+  "11": {
+   "slug": "container-with-most-water",
+   "tags": [
+    "Array",
+    "Two Pointers",
+    "Greedy"
+   ],
+   "title": "Container With Most Water"
+  },
+  "121": {
+   "slug": "best-time-to-buy-and-sell-stock",
+   "tags": [
+    "Array",
+    "Dynamic Programming"
+   ],
+   "title": "Best Time to Buy and Sell Stock"
+  },
+  "122": {
+   "slug": "best-time-to-buy-and-sell-stock-ii",
+   "tags": [
+    "Array",
+    "Dynamic Programming",
+    "Greedy"
+   ],
+   "title": "Best Time to Buy and Sell Stock II"
+  },
+  "125": {
+   "slug": "valid-palindrome",
+   "tags": [
+    "Two Pointers",
+    "String"
+   ],
+   "title": "Valid Palindrome"
+  },
+  "13": {
+   "slug": "roman-to-integer",
+   "tags": [
+    "Hash Table",
+    "Math",
+    "String"
+   ],
+   "title": "Roman to Integer"
+  },
+  "1343": {
+   "slug": "number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold",
+   "tags": [
+    "Array",
+    "Sliding Window"
+   ],
+   "title": "Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold"
+  },
+  "136": {
+   "slug": "single-number",
+   "tags": [
+    "Array",
+    "Bit Manipulation"
+   ],
+   "title": "Single Number"
+  },
+  "14": {
+   "slug": "longest-common-prefix",
+   "tags": [
+    "Array",
+    "String",
+    "Trie"
+   ],
+   "title": "Longest Common Prefix"
+  },
+  "1456": {
+   "slug": "maximum-number-of-vowels-in-a-substring-of-given-length",
+   "tags": [
+    "String",
+    "Sliding Window"
+   ],
+   "title": "Maximum Number of Vowels in a Substring of Given Length"
+  },
+  "1480": {
+   "slug": "running-sum-of-1d-array",
+   "tags": [
+    "Array",
+    "Prefix Sum"
+   ],
+   "title": "Running Sum of 1d Array"
+  },
+  "167": {
+   "slug": "two-sum-ii-input-array-is-sorted",
+   "tags": [
+    "Array",
+    "Two Pointers",
+    "Binary Search"
+   ],
+   "title": "Two Sum II - Input Array Is Sorted"
+  },
+  "169": {
+   "slug": "majority-element",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Divide and Conquer",
+    "Sorting",
+    "Counting",
+    "Boyer–Moore Majority Vote Algorithm"
+   ],
+   "title": "Majority Element"
+  },
+  "1768": {
+   "slug": "merge-strings-alternately",
+   "tags": [
+    "Two Pointers",
+    "String"
+   ],
+   "title": "Merge Strings Alternately"
+  },
+  "20": {
+   "slug": "valid-parentheses",
+   "tags": [
+    "String",
+    "Stack",
+    "Bracket Sequences"
+   ],
+   "title": "Valid Parentheses"
+  },
+  "202": {
+   "slug": "happy-number",
+   "tags": [
+    "Hash Table",
+    "Math",
+    "Two Pointers",
+    "Floyd's Cycle Finding Algorithm"
+   ],
+   "title": "Happy Number"
+  },
+  "205": {
+   "slug": "isomorphic-strings",
+   "tags": [
+    "Hash Table",
+    "String"
+   ],
+   "title": "Isomorphic Strings"
+  },
+  "209": {
+   "slug": "minimum-size-subarray-sum",
+   "tags": [
+    "Array",
+    "Binary Search",
+    "Sliding Window",
+    "Prefix Sum"
+   ],
+   "title": "Minimum Size Subarray Sum"
+  },
+  "219": {
+   "slug": "contains-duplicate-ii",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Sliding Window"
+   ],
+   "title": "Contains Duplicate II"
+  },
+  "242": {
+   "slug": "valid-anagram",
+   "tags": [
+    "Hash Table",
+    "String",
+    "Sorting"
+   ],
+   "title": "Valid Anagram"
+  },
+  "26": {
+   "slug": "remove-duplicates-from-sorted-array",
+   "tags": [
+    "Array",
+    "Two Pointers"
+   ],
+   "title": "Remove Duplicates from Sorted Array"
+  },
+  "268": {
+   "slug": "missing-number",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Math",
+    "Binary Search",
+    "Bit Manipulation",
+    "Sorting"
+   ],
+   "title": "Missing Number"
+  },
+  "283": {
+   "slug": "move-zeroes",
+   "tags": [
+    "Array",
+    "Two Pointers"
+   ],
+   "title": "Move Zeroes"
+  },
+  "3": {
+   "slug": "longest-substring-without-repeating-characters",
+   "tags": [
+    "Hash Table",
+    "String",
+    "Sliding Window"
+   ],
+   "title": "Longest Substring Without Repeating Characters"
+  },
+  "303": {
+   "slug": "range-sum-query-immutable",
+   "tags": [
+    "Array",
+    "Design",
+    "Prefix Sum"
+   ],
+   "title": "Range Sum Query - Immutable"
+  },
+  "344": {
+   "slug": "reverse-string",
+   "tags": [
+    "Two Pointers",
+    "String"
+   ],
+   "title": "Reverse String"
+  },
+  "347": {
+   "slug": "top-k-frequent-elements",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Divide and Conquer",
+    "Sorting",
+    "Heap (Priority Queue)",
+    "Bucket Sort",
+    "Counting",
+    "Quickselect"
+   ],
+   "title": "Top K Frequent Elements"
+  },
+  "35": {
+   "slug": "search-insert-position",
+   "tags": [
+    "Array",
+    "Binary Search"
+   ],
+   "title": "Search Insert Position"
+  },
+  "350": {
+   "slug": "intersection-of-two-arrays-ii",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Two Pointers",
+    "Binary Search",
+    "Sorting"
+   ],
+   "title": "Intersection of Two Arrays II"
+  },
+  "383": {
+   "slug": "ransom-note",
+   "tags": [
+    "Hash Table",
+    "String",
+    "Counting"
+   ],
+   "title": "Ransom Note"
+  },
+  "387": {
+   "slug": "first-unique-character-in-a-string",
+   "tags": [
+    "Hash Table",
+    "String",
+    "Queue",
+    "Counting"
+   ],
+   "title": "First Unique Character in a String"
+  },
+  "392": {
+   "slug": "is-subsequence",
+   "tags": [
+    "Two Pointers",
+    "String",
+    "Dynamic Programming"
+   ],
+   "title": "Is Subsequence"
+  },
+  "49": {
+   "slug": "group-anagrams",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Sorting"
+   ],
+   "title": "Group Anagrams"
+  },
+  "53": {
+   "slug": "maximum-subarray",
+   "tags": [
+    "Array",
+    "Divide and Conquer",
+    "Dynamic Programming"
+   ],
+   "title": "Maximum Subarray"
+  },
+  "567": {
+   "slug": "permutation-in-string",
+   "tags": [
+    "Hash Table",
+    "Two Pointers",
+    "String",
+    "Sliding Window"
+   ],
+   "title": "Permutation in String"
+  },
+  "58": {
+   "slug": "length-of-last-word",
+   "tags": [
+    "String"
+   ],
+   "title": "Length of Last Word"
+  },
+  "643": {
+   "slug": "maximum-average-subarray-i",
+   "tags": [
+    "Array",
+    "Sliding Window"
+   ],
+   "title": "Maximum Average Subarray I"
+  },
+  "66": {
+   "slug": "plus-one",
+   "tags": [
+    "Array",
+    "Math"
+   ],
+   "title": "Plus One"
+  },
+  "704": {
+   "slug": "binary-search",
+   "tags": [
+    "Array",
+    "Binary Search"
+   ],
+   "title": "Binary Search"
+  },
+  "724": {
+   "slug": "find-pivot-index",
+   "tags": [
+    "Array",
+    "Prefix Sum"
+   ],
+   "title": "Find Pivot Index"
+  },
+  "771": {
+   "slug": "jewels-and-stones",
+   "tags": [
+    "Hash Table",
+    "String"
+   ],
+   "title": "Jewels and Stones"
+  },
+  "844": {
+   "slug": "backspace-string-compare",
+   "tags": [
+    "Two Pointers",
+    "String",
+    "Stack",
+    "Simulation"
+   ],
+   "title": "Backspace String Compare"
+  },
+  "88": {
+   "slug": "merge-sorted-array",
+   "tags": [
+    "Array",
+    "Two Pointers",
+    "Sorting"
+   ],
+   "title": "Merge Sorted Array"
+  },
+  "9": {
+   "slug": "palindrome-number",
+   "tags": [
+    "Math"
+   ],
+   "title": "Palindrome Number"
+  }
+ }
+}
