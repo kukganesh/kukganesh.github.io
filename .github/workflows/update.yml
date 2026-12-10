@@ -2,7 +2,7 @@ name: Update data and deploy
 
 on:
   schedule:
-    - cron: "0 18 * * *"     # 18:00 UTC = 23:30 IST, every night
+    - cron: "0 20 * * *"     # 20:00 UTC = 1:30 am IST, every night (a day ends at 4 am)
   workflow_dispatch:          # the "Run workflow" button on the Actions tab
   push:
     branches: [main]          # a normal push only redeploys the site
