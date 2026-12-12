@@ -497,7 +497,7 @@ const when = s => { const d = new Date(s); return isNaN(d) ? "" : short(d); };
 const commitList = l => { cl.innerHTML = l.map(c => `<li><span class="sha">${esc(c[0])}</span><span class="msg">${esc(c[1])}</span><span class="meta">${esc(c[2])}, ${esc(when(c[3]))}</span></li>`).join(""); };
 commitList(SNAP);
 const gen = new Date(D.generated);
-cst.textContent = isNaN(gen) ? "" : `Updated every night; last on ${short(gen)} at ${gen.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false })} IST.`;
+cst.textContent = isNaN(gen) ? "" : `Updated automatically; last change on ${short(gen)} at ${gen.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false })} IST.`;
 }
 }
 </script>
