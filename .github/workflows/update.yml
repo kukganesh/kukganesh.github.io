@@ -1,8 +1,13 @@
 name: Update data and deploy
 
 on:
+  # GitHub can delay or drop scheduled runs, most often at the top of the hour,
+  # so this runs four times a day at quarter past. A run with nothing new commits nothing.
   schedule:
-    - cron: "0 20 * * *"     # 20:00 UTC = 1:30 am IST, every night (a day ends at 4 am)
+    - cron: "17 20 * * *"    # 1:47 am IST: closes the day before (a day ends at 4 am)
+    - cron: "17 2 * * *"     # 7:47 am IST
+    - cron: "17 8 * * *"     # 1:47 pm IST
+    - cron: "17 14 * * *"    # 7:47 pm IST
   workflow_dispatch:          # the "Run workflow" button on the Actions tab
   push:
     branches: [main]          # a normal push only redeploys the site
