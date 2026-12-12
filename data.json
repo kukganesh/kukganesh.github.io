@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T16:06:07+05:30",
+ "generated": "2026-12-12T23:36:06+05:30",
  "today": "2026-12-12",
  "plan": {
   "start": "2026-11-29",
@@ -19,9 +19,27 @@
   "2026-12-09": 4,
   "2026-12-10": 10,
   "2026-12-11": 2,
-  "2026-12-12": 6
+  "2026-12-12": 9
  },
  "latest": [
+  {
+   "sha": "aad0380",
+   "message": "modify main.py",
+   "repo": "expense-tracker-api",
+   "date": "2026-12-12T23:34:40+05:30"
+  },
+  {
+   "sha": "e28987e",
+   "message": "React frontend: list, add and delete expenses",
+   "repo": "expense-tracker-frontend",
+   "date": "2026-12-12T23:33:39+05:30"
+  },
+  {
+   "sha": "424f862",
+   "message": "update week 2 readme",
+   "repo": "python-week2",
+   "date": "2026-12-12T16:13:48+05:30"
+  },
   {
    "sha": "354a50b",
    "message": "add week 2 readme",
@@ -33,24 +51,6 @@
    "message": "add day 13 and 14 notes",
    "repo": "python-week2",
    "date": "2026-12-12T16:02:30+05:30"
-  },
-  {
-   "sha": "2153d02",
-   "message": "add live link and update run instructions",
-   "repo": "expense-tracker-api",
-   "date": "2026-12-12T15:51:30+05:30"
-  },
-  {
-   "sha": "96ab03b",
-   "message": "update day14 leetcode files",
-   "repo": "python-week2",
-   "date": "2026-12-12T15:37:42+05:30"
-  },
-  {
-   "sha": "f75a79f",
-   "message": "add day14 leetcode redo files",
-   "repo": "python-week2",
-   "date": "2026-12-12T13:14:37+05:30"
   }
  ],
  "problems": [
