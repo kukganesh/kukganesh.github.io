@@ -253,6 +253,14 @@
    ],
    "title": "Contains Duplicate II"
   },
+  "238": {
+   "slug": "product-of-array-except-self",
+   "tags": [
+    "Array",
+    "Prefix Sum"
+   ],
+   "title": "Product of Array Except Self"
+  },
   "242": {
    "slug": "valid-anagram",
    "tags": [
@@ -405,6 +413,15 @@
    ],
    "title": "Maximum Subarray"
   },
+  "560": {
+   "slug": "subarray-sum-equals-k",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Prefix Sum"
+   ],
+   "title": "Subarray Sum Equals K"
+  },
   "567": {
    "slug": "permutation-in-string",
    "tags": [
@@ -487,6 +504,15 @@
     "Math"
    ],
    "title": "Palindrome Number"
+  },
+  "977": {
+   "slug": "squares-of-a-sorted-array",
+   "tags": [
+    "Array",
+    "Two Pointers",
+    "Sorting"
+   ],
+   "title": "Squares of a Sorted Array"
   }
  }
 }
