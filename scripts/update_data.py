@@ -132,6 +132,7 @@ def read_commits(cloned):
 LIST_NAME = re.compile(r"problems?_?list\.md$", re.I)
 DAY_DIR = re.compile(r"^day(\d+)$", re.I)
 # "# 1. 1456 redo", "# 2 . 724 redo", "# 3. 20(redo)", "# 4. 567 | Fixed window | redo later"
+EMPTY_ITEM = re.compile(r"^\s*#\s*\d+\s*\.?\s*$")
 LINE = re.compile(r"^\s*#\s*\d+\s*\.\s*(\d+)\s*(\(?\s*redo\s*\)?)?\s*(.*)$", re.I)
 
 
@@ -147,8 +148,8 @@ def read_problem_lists(cloned):
                 if not LIST_NAME.search(f.name):
                     continue
                 for raw in f.read_text(encoding="utf-8").splitlines():
-                    if not raw.strip():
-                        continue
+                    if not raw.strip() or EMPTY_ITEM.match(raw):
+                        continue  # blank line, or a numbered line left empty like "# 6. "
                     lm = LINE.match(raw)
                     if not lm:
                         warn(f"{name}/{f.relative_to(path)}: couldn't read the line {raw.strip()!r}")
@@ -342,6 +343,11 @@ def main():
         section("mistakes", mistakes)
 
     out["warnings"] = warnings
+    # Only move the "generated" time when something real changed, so runs with nothing new make no commit.
+    same = {k: v for k, v in out.items() if k != "generated"} == {k: v for k, v in previous.items() if k != "generated"}
+    if same and "generated" in previous:
+        out["generated"] = previous["generated"]
+        print("nothing new since the last run")
     DATA_FILE.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     STATE_FILE.write_text(json.dumps(state, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
 
