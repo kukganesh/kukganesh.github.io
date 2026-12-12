@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-11T15:28:07+05:30",
- "today": "2026-12-11",
+ "generated": "2026-12-12T11:23:00+05:30",
+ "today": "2026-12-12",
  "plan": {
   "start": "2026-11-29",
   "weeks": 17
@@ -17,9 +17,22 @@
   "2026-12-07": 7,
   "2026-12-08": 4,
   "2026-12-09": 4,
-  "2026-12-10": 10
+  "2026-12-10": 10,
+  "2026-12-11": 2
  },
  "latest": [
+  {
+   "sha": "448346d",
+   "message": "Merge remote main",
+   "repo": "python-week2",
+   "date": "2026-12-11T21:22:40+05:30"
+  },
+  {
+   "sha": "16ce956",
+   "message": "add day 13 leetcode files",
+   "repo": "python-week2",
+   "date": "2026-12-11T14:55:09+05:30"
+  },
   {
    "sha": "ae1815c",
    "message": "Add problem 4 to Problems_List.md",
@@ -37,18 +50,6 @@
    "message": "Update README for the standalone repo",
    "repo": "expense-tracker-api",
    "date": "2026-12-10T21:38:35+05:30"
-  },
-  {
-   "sha": "c744055",
-   "message": "Expense tracker API with FastAPI and SQLite",
-   "repo": "expense-tracker-api",
-   "date": "2026-12-10T21:35:56+05:30"
-  },
-  {
-   "sha": "008d5bf",
-   "message": "add day12 notes",
-   "repo": "python-week2",
-   "date": "2026-12-10T19:05:49+05:30"
   }
  ],
  "problems": [
@@ -403,7 +404,8 @@
    "patternGuessed": false,
    "first": "2026-12-07",
    "redos": [
-    "2026-12-09"
+    "2026-12-09",
+    "2026-12-11"
    ],
    "redoLater": false
   },
@@ -470,8 +472,10 @@
    "pattern": "Variable window",
    "patternGuessed": false,
    "first": "2026-12-09",
-   "redos": [],
-   "redoLater": true
+   "redos": [
+    "2026-12-11"
+   ],
+   "redoLater": false
   },
   {
    "num": 392,
@@ -490,8 +494,10 @@
    "pattern": "Variable window",
    "patternGuessed": false,
    "first": "2026-12-09",
-   "redos": [],
-   "redoLater": true
+   "redos": [
+    "2026-12-11"
+   ],
+   "redoLater": false
   },
   {
    "num": 567,
@@ -520,6 +526,26 @@
    "pattern": "Two pointers",
    "patternGuessed": false,
    "first": "2026-12-10",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 105,
+   "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+   "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+   "pattern": "Hashmaps and sets",
+   "patternGuessed": true,
+   "first": "2026-12-11",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 1493,
+   "title": "Longest Subarray of 1's After Deleting One Element",
+   "slug": "longest-subarray-of-1s-after-deleting-one-element",
+   "pattern": "Sliding window",
+   "patternGuessed": true,
+   "first": "2026-12-11",
    "redos": [],
    "redoLater": false
   }

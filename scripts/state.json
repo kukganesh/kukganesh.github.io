@@ -74,6 +74,17 @@
    ],
    "title": "Max Consecutive Ones III"
   },
+  "105": {
+   "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Divide and Conquer",
+    "Tree",
+    "Binary Tree"
+   ],
+   "title": "Construct Binary Tree from Preorder and Inorder Traversal"
+  },
   "11": {
    "slug": "container-with-most-water",
    "tags": [
@@ -157,6 +168,15 @@
     "Prefix Sum"
    ],
    "title": "Running Sum of 1d Array"
+  },
+  "1493": {
+   "slug": "longest-subarray-of-1s-after-deleting-one-element",
+   "tags": [
+    "Array",
+    "Dynamic Programming",
+    "Sliding Window"
+   ],
+   "title": "Longest Subarray of 1's After Deleting One Element"
   },
   "167": {
    "slug": "two-sum-ii-input-array-is-sorted",
