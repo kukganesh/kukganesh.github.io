@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T11:23:00+05:30",
+ "generated": "2026-12-12T13:57:22+05:30",
  "today": "2026-12-12",
  "plan": {
   "start": "2026-11-29",
@@ -18,9 +18,22 @@
   "2026-12-08": 4,
   "2026-12-09": 4,
   "2026-12-10": 10,
-  "2026-12-11": 2
+  "2026-12-11": 2,
+  "2026-12-12": 2
  },
  "latest": [
+  {
+   "sha": "f75a79f",
+   "message": "add day14 leetcode redo files",
+   "repo": "python-week2",
+   "date": "2026-12-12T13:14:37+05:30"
+  },
+  {
+   "sha": "9d1cf89",
+   "message": "add day 13 leetcode files(on day14)",
+   "repo": "python-week2",
+   "date": "2026-12-12T12:20:47+05:30"
+  },
   {
    "sha": "448346d",
    "message": "Merge remote main",
@@ -38,18 +51,6 @@
    "message": "Add problem 4 to Problems_List.md",
    "repo": "python-week2",
    "date": "2026-12-10T23:21:01+05:30"
-  },
-  {
-   "sha": "5f76ef9",
-   "message": "update readme",
-   "repo": "expense-tracker-api",
-   "date": "2026-12-10T22:31:20+05:30"
-  },
-  {
-   "sha": "8a5a86e",
-   "message": "Update README for the standalone repo",
-   "repo": "expense-tracker-api",
-   "date": "2026-12-10T21:38:35+05:30"
   }
  ],
  "problems": [
@@ -85,7 +86,8 @@
    "patternGuessed": false,
    "first": "2026-11-30",
    "redos": [
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-12"
    ],
    "redoLater": false
   },
@@ -252,7 +254,8 @@
    "patternGuessed": false,
    "first": "2026-12-03",
    "redos": [
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-12"
    ],
    "redoLater": false
   },
@@ -343,8 +346,10 @@
    "pattern": "One pass",
    "patternGuessed": false,
    "first": "2026-12-05",
-   "redos": [],
-   "redoLater": true
+   "redos": [
+    "2026-12-12"
+   ],
+   "redoLater": false
   },
   {
    "num": 347,
@@ -534,6 +539,16 @@
    "title": "Construct Binary Tree from Preorder and Inorder Traversal",
    "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
    "pattern": "Hashmaps and sets",
+   "patternGuessed": true,
+   "first": "2026-12-11",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 438,
+   "title": "Find All Anagrams in a String",
+   "slug": "find-all-anagrams-in-a-string",
+   "pattern": "Sliding window",
    "patternGuessed": true,
    "first": "2026-12-11",
    "redos": [],

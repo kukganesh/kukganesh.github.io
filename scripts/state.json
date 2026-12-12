@@ -377,6 +377,15 @@
    ],
    "title": "Is Subsequence"
   },
+  "438": {
+   "slug": "find-all-anagrams-in-a-string",
+   "tags": [
+    "Hash Table",
+    "String",
+    "Sliding Window"
+   ],
+   "title": "Find All Anagrams in a String"
+  },
   "49": {
    "slug": "group-anagrams",
    "tags": [
