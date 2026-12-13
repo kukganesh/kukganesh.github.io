@@ -463,6 +463,15 @@
    ],
    "title": "Plus One"
   },
+  "69": {
+   "slug": "sqrtx",
+   "tags": [
+    "Math",
+    "Binary Search",
+    "Newton's Method"
+   ],
+   "title": "Sqrt(x)"
+  },
   "704": {
    "slug": "binary-search",
    "tags": [
