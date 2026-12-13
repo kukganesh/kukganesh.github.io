@@ -290,6 +290,14 @@
    ],
    "title": "Missing Number"
   },
+  "278": {
+   "slug": "first-bad-version",
+   "tags": [
+    "Binary Search",
+    "Interactive"
+   ],
+   "title": "First Bad Version"
+  },
   "283": {
    "slug": "move-zeroes",
    "tags": [

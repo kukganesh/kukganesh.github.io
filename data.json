@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T05:44:44+05:30",
+ "generated": "2026-12-13T21:26:20+05:30",
  "today": "2026-12-13",
  "plan": {
   "start": "2026-11-29",
@@ -19,9 +19,16 @@
   "2026-12-09": 4,
   "2026-12-10": 10,
   "2026-12-11": 2,
-  "2026-12-12": 9
+  "2026-12-12": 9,
+  "2026-12-13": 1
  },
  "latest": [
+  {
+   "sha": "cd78f17",
+   "message": "add day15 leetcode files",
+   "repo": "python-week3",
+   "date": "2026-12-13T18:47:06+05:30"
+  },
   {
    "sha": "aad0380",
    "message": "modify main.py",
@@ -45,12 +52,6 @@
    "message": "add week 2 readme",
    "repo": "python-week2",
    "date": "2026-12-12T16:03:38+05:30"
-  },
-  {
-   "sha": "471b2cd",
-   "message": "add day 13 and 14 notes",
-   "repo": "python-week2",
-   "date": "2026-12-12T16:02:30+05:30"
   }
  ],
  "problems": [
@@ -358,8 +359,10 @@
    "pattern": "Hashmaps and sets",
    "patternGuessed": false,
    "first": "2026-12-05",
-   "redos": [],
-   "redoLater": true
+   "redos": [
+    "2026-12-13"
+   ],
+   "redoLater": false
   },
   {
    "num": 205,
@@ -368,8 +371,10 @@
    "pattern": "Hashmaps and sets",
    "patternGuessed": false,
    "first": "2026-12-06",
-   "redos": [],
-   "redoLater": true
+   "redos": [
+    "2026-12-13"
+   ],
+   "redoLater": false
   },
   {
    "num": 219,
@@ -378,8 +383,10 @@
    "pattern": "Hashmaps and sets",
    "patternGuessed": false,
    "first": "2026-12-06",
-   "redos": [],
-   "redoLater": true
+   "redos": [
+    "2026-12-13"
+   ],
+   "redoLater": false
   },
   {
    "num": 383,
@@ -591,6 +598,16 @@
    "pattern": "Two pointers",
    "patternGuessed": true,
    "first": "2026-12-12",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 278,
+   "title": "First Bad Version",
+   "slug": "first-bad-version",
+   "pattern": "Binary search",
+   "patternGuessed": true,
+   "first": "2026-12-13",
    "redos": [],
    "redoLater": false
   }
