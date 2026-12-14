@@ -290,6 +290,14 @@
    ],
    "title": "Missing Number"
   },
+  "27": {
+   "slug": "remove-element",
+   "tags": [
+    "Array",
+    "Two Pointers"
+   ],
+   "title": "Remove Element"
+  },
   "278": {
    "slug": "first-bad-version",
    "tags": [
