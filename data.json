@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T10:49:38+05:30",
+ "generated": "2026-12-15T16:59:58+05:30",
  "today": "2026-12-15",
  "plan": {
   "start": "2026-11-29",
@@ -21,9 +21,22 @@
   "2026-12-11": 2,
   "2026-12-12": 9,
   "2026-12-13": 2,
-  "2026-12-14": 2
+  "2026-12-14": 2,
+  "2026-12-15": 2
  },
  "latest": [
+  {
+   "sha": "640fbff",
+   "message": "add day 17 leetcode files",
+   "repo": "python-week3",
+   "date": "2026-12-15T12:56:05+05:30"
+  },
+  {
+   "sha": "90f98a5",
+   "message": "add day 15 and 16 notes",
+   "repo": "python-week3",
+   "date": "2026-12-15T11:24:01+05:30"
+  },
   {
    "sha": "2ad0f69",
    "message": "add day16 leetcode files",
@@ -41,18 +54,6 @@
    "message": "update day15 leetcode files",
    "repo": "python-week3",
    "date": "2026-12-13T23:25:42+05:30"
-  },
-  {
-   "sha": "cd78f17",
-   "message": "add day15 leetcode files",
-   "repo": "python-week3",
-   "date": "2026-12-13T18:47:06+05:30"
-  },
-  {
-   "sha": "aad0380",
-   "message": "modify main.py",
-   "repo": "expense-tracker-api",
-   "date": "2026-12-12T23:34:40+05:30"
   }
  ],
  "problems": [
@@ -150,7 +151,9 @@
    "pattern": "Two pointers",
    "patternGuessed": false,
    "first": "2026-12-01",
-   "redos": [],
+   "redos": [
+    "2026-12-15"
+   ],
    "redoLater": false
   },
   {
@@ -631,6 +634,16 @@
    "pattern": "Binary search",
    "patternGuessed": true,
    "first": "2026-12-13",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 206,
+   "title": "Reverse Linked List",
+   "slug": "reverse-linked-list",
+   "pattern": "Linked lists",
+   "patternGuessed": true,
+   "first": "2026-12-15",
    "redos": [],
    "redoLater": false
   }

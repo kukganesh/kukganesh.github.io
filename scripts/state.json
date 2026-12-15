@@ -234,6 +234,14 @@
    ],
    "title": "Isomorphic Strings"
   },
+  "206": {
+   "slug": "reverse-linked-list",
+   "tags": [
+    "Linked List",
+    "Recursion"
+   ],
+   "title": "Reverse Linked List"
+  },
   "209": {
    "slug": "minimum-size-subarray-sum",
    "tags": [
