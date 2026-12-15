@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T20:28:21+05:30",
+ "generated": "2026-12-15T21:06:18+05:30",
  "today": "2026-12-15",
  "plan": {
   "start": "2026-11-29",
@@ -22,38 +22,38 @@
   "2026-12-12": 9,
   "2026-12-13": 2,
   "2026-12-14": 2,
-  "2026-12-15": 5
+  "2026-12-15": 10
  },
  "latest": [
   {
-   "sha": "f5d6b51",
-   "message": "make the API switchable in expense frontend",
+   "sha": "4f7c1f8",
+   "message": "Update readme",
    "repo": "expense-tracker-frontend",
-   "date": "2026-12-15T20:26:31+05:30"
+   "date": "2026-12-15T20:59:34+05:30"
   },
   {
-   "sha": "fd55dc8",
-   "message": "Add edit (PATCH) to the expense frontend",
+   "sha": "c1a6783",
+   "message": "Update readme",
    "repo": "expense-tracker-frontend",
-   "date": "2026-12-15T20:22:57+05:30"
+   "date": "2026-12-15T20:58:47+05:30"
   },
   {
-   "sha": "4ade9f2",
-   "message": "update day17 leetcode files",
-   "repo": "python-week3",
-   "date": "2026-12-15T19:45:56+05:30"
+   "sha": "e89335d",
+   "message": "add frontend link in readme",
+   "repo": "expense-tracker-api",
+   "date": "2026-12-15T20:58:19+05:30"
   },
   {
-   "sha": "640fbff",
-   "message": "add day 17 leetcode files",
-   "repo": "python-week3",
-   "date": "2026-12-15T12:56:05+05:30"
+   "sha": "ffd853e",
+   "message": "Allow the deployed frontend in CORS",
+   "repo": "expense-tracker-api",
+   "date": "2026-12-15T20:52:40+05:30"
   },
   {
-   "sha": "90f98a5",
-   "message": "add day 15 and 16 notes",
-   "repo": "python-week3",
-   "date": "2026-12-15T11:24:01+05:30"
+   "sha": "c30e51a",
+   "message": "Allow the deployed frontend in CORS",
+   "repo": "expense-tracker-api",
+   "date": "2026-12-15T20:46:25+05:30"
   }
  ],
  "problems": [
@@ -559,8 +559,8 @@
    "num": 438,
    "title": "Find All Anagrams in a String",
    "slug": "find-all-anagrams-in-a-string",
-   "pattern": "Sliding window",
-   "patternGuessed": true,
+   "pattern": "Fixed window",
+   "patternGuessed": false,
    "first": "2026-12-11",
    "redos": [],
    "redoLater": false
@@ -569,8 +569,8 @@
    "num": 1493,
    "title": "Longest Subarray of 1's After Deleting One Element",
    "slug": "longest-subarray-of-1s-after-deleting-one-element",
-   "pattern": "Sliding window",
-   "patternGuessed": true,
+   "pattern": "Variable window",
+   "patternGuessed": false,
    "first": "2026-12-11",
    "redos": [],
    "redoLater": false
@@ -579,8 +579,8 @@
    "num": 238,
    "title": "Product of Array Except Self",
    "slug": "product-of-array-except-self",
-   "pattern": "Prefix sums",
-   "patternGuessed": true,
+   "pattern": "Prefix and suffix products",
+   "patternGuessed": false,
    "first": "2026-12-12",
    "redos": [],
    "redoLater": false
@@ -589,8 +589,8 @@
    "num": 560,
    "title": "Subarray Sum Equals K",
    "slug": "subarray-sum-equals-k",
-   "pattern": "Prefix sums",
-   "patternGuessed": true,
+   "pattern": "Prefix sum with a hashmap",
+   "patternGuessed": false,
    "first": "2026-12-12",
    "redos": [
     "2026-12-14"
@@ -602,7 +602,7 @@
    "title": "Squares of a Sorted Array",
    "slug": "squares-of-a-sorted-array",
    "pattern": "Two pointers",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-12",
    "redos": [],
    "redoLater": false
@@ -612,7 +612,7 @@
    "title": "Remove Element",
    "slug": "remove-element",
    "pattern": "Two pointers",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-13",
    "redos": [],
    "redoLater": false
@@ -622,7 +622,7 @@
    "title": "Sqrt(x)",
    "slug": "sqrtx",
    "pattern": "Binary search",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-13",
    "redos": [],
    "redoLater": false
@@ -632,7 +632,7 @@
    "title": "First Bad Version",
    "slug": "first-bad-version",
    "pattern": "Binary search",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-13",
    "redos": [],
    "redoLater": false
@@ -642,7 +642,7 @@
    "title": "Reverse Linked List",
    "slug": "reverse-linked-list",
    "pattern": "Linked lists",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-15",
    "redos": [],
    "redoLater": false
@@ -651,8 +651,8 @@
    "num": 876,
    "title": "Middle of the Linked List",
    "slug": "middle-of-the-linked-list",
-   "pattern": "Two pointers",
-   "patternGuessed": true,
+   "pattern": "Linked lists",
+   "patternGuessed": false,
    "first": "2026-12-15",
    "redos": [],
    "redoLater": false
@@ -662,7 +662,7 @@
    "title": "Sort Array By Parity",
    "slug": "sort-array-by-parity",
    "pattern": "Two pointers",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-15",
    "redos": [],
    "redoLater": false
