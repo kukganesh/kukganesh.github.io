@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-14T14:29:09+05:30",
- "today": "2026-12-14",
+ "generated": "2026-12-15T10:49:38+05:30",
+ "today": "2026-12-15",
  "plan": {
   "start": "2026-11-29",
   "weeks": 17
@@ -21,9 +21,15 @@
   "2026-12-11": 2,
   "2026-12-12": 9,
   "2026-12-13": 2,
-  "2026-12-14": 1
+  "2026-12-14": 2
  },
  "latest": [
+  {
+   "sha": "2ad0f69",
+   "message": "add day16 leetcode files",
+   "repo": "python-week3",
+   "date": "2026-12-14T23:11:11+05:30"
+  },
   {
    "sha": "7384d29",
    "message": "update day15 leetcode files",
@@ -47,12 +53,6 @@
    "message": "modify main.py",
    "repo": "expense-tracker-api",
    "date": "2026-12-12T23:34:40+05:30"
-  },
-  {
-   "sha": "e28987e",
-   "message": "React frontend: list, add and delete expenses",
-   "repo": "expense-tracker-frontend",
-   "date": "2026-12-12T23:33:39+05:30"
   }
  ],
  "problems": [
@@ -589,7 +589,9 @@
    "pattern": "Prefix sums",
    "patternGuessed": true,
    "first": "2026-12-12",
-   "redos": [],
+   "redos": [
+    "2026-12-14"
+   ],
    "redoLater": false
   },
   {
