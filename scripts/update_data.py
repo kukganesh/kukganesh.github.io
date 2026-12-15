@@ -27,6 +27,7 @@ ACCOUNTS = ["kukganesh", "GaneshKotyala"]
 KNOWN_REPOS = [                          # always read, even if the repo list can't be fetched
     ("GaneshKotyala", "python-week1"),
     ("kukganesh", "python-week2"),
+    ("kukganesh", "python-week3"),
     ("kukganesh", "expense-tracker-api"),
 ]
 SKIP_REPOS = {"kukganesh.github.io"}     # the site itself: its commits aren't practice
