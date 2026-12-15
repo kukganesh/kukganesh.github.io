@@ -522,6 +522,14 @@
    ],
    "title": "Backspace String Compare"
   },
+  "876": {
+   "slug": "middle-of-the-linked-list",
+   "tags": [
+    "Linked List",
+    "Two Pointers"
+   ],
+   "title": "Middle of the Linked List"
+  },
   "88": {
    "slug": "merge-sorted-array",
    "tags": [
@@ -537,6 +545,15 @@
     "Math"
    ],
    "title": "Palindrome Number"
+  },
+  "905": {
+   "slug": "sort-array-by-parity",
+   "tags": [
+    "Array",
+    "Two Pointers",
+    "Sorting"
+   ],
+   "title": "Sort Array By Parity"
   },
   "977": {
    "slug": "squares-of-a-sorted-array",

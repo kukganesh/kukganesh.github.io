@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T16:59:58+05:30",
+ "generated": "2026-12-15T20:28:21+05:30",
  "today": "2026-12-15",
  "plan": {
   "start": "2026-11-29",
@@ -22,9 +22,27 @@
   "2026-12-12": 9,
   "2026-12-13": 2,
   "2026-12-14": 2,
-  "2026-12-15": 2
+  "2026-12-15": 5
  },
  "latest": [
+  {
+   "sha": "f5d6b51",
+   "message": "make the API switchable in expense frontend",
+   "repo": "expense-tracker-frontend",
+   "date": "2026-12-15T20:26:31+05:30"
+  },
+  {
+   "sha": "fd55dc8",
+   "message": "Add edit (PATCH) to the expense frontend",
+   "repo": "expense-tracker-frontend",
+   "date": "2026-12-15T20:22:57+05:30"
+  },
+  {
+   "sha": "4ade9f2",
+   "message": "update day17 leetcode files",
+   "repo": "python-week3",
+   "date": "2026-12-15T19:45:56+05:30"
+  },
   {
    "sha": "640fbff",
    "message": "add day 17 leetcode files",
@@ -36,24 +54,6 @@
    "message": "add day 15 and 16 notes",
    "repo": "python-week3",
    "date": "2026-12-15T11:24:01+05:30"
-  },
-  {
-   "sha": "2ad0f69",
-   "message": "add day16 leetcode files",
-   "repo": "python-week3",
-   "date": "2026-12-14T23:11:11+05:30"
-  },
-  {
-   "sha": "7384d29",
-   "message": "update day15 leetcode files",
-   "repo": "python-week3",
-   "date": "2026-12-14T13:22:56+05:30"
-  },
-  {
-   "sha": "760c20d",
-   "message": "update day15 leetcode files",
-   "repo": "python-week3",
-   "date": "2026-12-13T23:25:42+05:30"
   }
  ],
  "problems": [
@@ -642,6 +642,26 @@
    "title": "Reverse Linked List",
    "slug": "reverse-linked-list",
    "pattern": "Linked lists",
+   "patternGuessed": true,
+   "first": "2026-12-15",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 876,
+   "title": "Middle of the Linked List",
+   "slug": "middle-of-the-linked-list",
+   "pattern": "Two pointers",
+   "patternGuessed": true,
+   "first": "2026-12-15",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 905,
+   "title": "Sort Array By Parity",
+   "slug": "sort-array-by-parity",
+   "pattern": "Two pointers",
    "patternGuessed": true,
    "first": "2026-12-15",
    "redos": [],
