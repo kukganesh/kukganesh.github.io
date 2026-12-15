@@ -106,6 +106,14 @@
    ],
    "title": "Container With Most Water"
   },
+  "118": {
+   "slug": "pascals-triangle",
+   "tags": [
+    "Array",
+    "Dynamic Programming"
+   ],
+   "title": "Pascal's Triangle"
+  },
   "121": {
    "slug": "best-time-to-buy-and-sell-stock",
    "tags": [
@@ -164,6 +172,16 @@
     "Trie"
    ],
    "title": "Longest Common Prefix"
+  },
+  "141": {
+   "slug": "linked-list-cycle",
+   "tags": [
+    "Hash Table",
+    "Linked List",
+    "Two Pointers",
+    "Floyd's Cycle Finding Algorithm"
+   ],
+   "title": "Linked List Cycle"
   },
   "1456": {
    "slug": "maximum-number-of-vowels-in-a-substring-of-given-length",
@@ -263,6 +281,14 @@
     "Prefix Sum"
    ],
    "title": "Minimum Size Subarray Sum"
+  },
+  "21": {
+   "slug": "merge-two-sorted-lists",
+   "tags": [
+    "Linked List",
+    "Recursion"
+   ],
+   "title": "Merge Two Sorted Lists"
   },
   "219": {
    "slug": "contains-duplicate-ii",

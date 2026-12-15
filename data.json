@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T21:06:18+05:30",
+ "generated": "2026-12-16T03:07:46+05:30",
  "today": "2026-12-15",
  "plan": {
   "start": "2026-11-29",
@@ -22,38 +22,38 @@
   "2026-12-12": 9,
   "2026-12-13": 2,
   "2026-12-14": 2,
-  "2026-12-15": 10
+  "2026-12-15": 14
  },
  "latest": [
+  {
+   "sha": "c3cd074",
+   "message": "add day17 notes",
+   "repo": "python-week3",
+   "date": "2026-12-15T22:33:56+05:30"
+  },
+  {
+   "sha": "f4dfb46",
+   "message": "update screen shot",
+   "repo": "expense-tracker-frontend",
+   "date": "2026-12-15T22:28:32+05:30"
+  },
+  {
+   "sha": "ed69358",
+   "message": "update app.css",
+   "repo": "expense-tracker-frontend",
+   "date": "2026-12-15T22:25:28+05:30"
+  },
+  {
+   "sha": "60b9570",
+   "message": "update day 17 leetcode files",
+   "repo": "python-week3",
+   "date": "2026-12-15T22:11:07+05:30"
+  },
   {
    "sha": "4f7c1f8",
    "message": "Update readme",
    "repo": "expense-tracker-frontend",
    "date": "2026-12-15T20:59:34+05:30"
-  },
-  {
-   "sha": "c1a6783",
-   "message": "Update readme",
-   "repo": "expense-tracker-frontend",
-   "date": "2026-12-15T20:58:47+05:30"
-  },
-  {
-   "sha": "e89335d",
-   "message": "add frontend link in readme",
-   "repo": "expense-tracker-api",
-   "date": "2026-12-15T20:58:19+05:30"
-  },
-  {
-   "sha": "ffd853e",
-   "message": "Allow the deployed frontend in CORS",
-   "repo": "expense-tracker-api",
-   "date": "2026-12-15T20:52:40+05:30"
-  },
-  {
-   "sha": "c30e51a",
-   "message": "Allow the deployed frontend in CORS",
-   "repo": "expense-tracker-api",
-   "date": "2026-12-15T20:46:25+05:30"
   }
  ],
  "problems": [
@@ -634,6 +634,36 @@
    "pattern": "Binary search",
    "patternGuessed": false,
    "first": "2026-12-13",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 21,
+   "title": "Merge Two Sorted Lists",
+   "slug": "merge-two-sorted-lists",
+   "pattern": "Linked lists",
+   "patternGuessed": true,
+   "first": "2026-12-15",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 118,
+   "title": "Pascal's Triangle",
+   "slug": "pascals-triangle",
+   "pattern": "Dynamic programming",
+   "patternGuessed": true,
+   "first": "2026-12-15",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 141,
+   "title": "Linked List Cycle",
+   "slug": "linked-list-cycle",
+   "pattern": "Two pointers",
+   "patternGuessed": true,
+   "first": "2026-12-15",
    "redos": [],
    "redoLater": false
   },
