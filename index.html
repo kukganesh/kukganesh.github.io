@@ -433,7 +433,7 @@ function hiPy(src) {
 }
 const hiTerm = src => src.split("\n").map(l => { if (/^[>$] /.test(l)) return `<span class="tp">${esc(l[0])}</span>${esc(l.slice(1))}`; if (/^\d{3}\b/.test(l)) return `<span class="to">${l.slice(0, 3)}</span>${esc(l.slice(3))}`; return esc(l); });
 const lines = arr => arr.map((l, i) => `<span class="ln" data-n="${i + 1}">${l || " "}</span>`).join("");
-const term = (title, run) => `<div class="term"><div class="tb"><span>${esc(title)}</span><span>Example run</span></div><pre>${lines(hiTerm(run))}</pre></div>`;
+const term = (title, run, label) => `<div class="term"><div class="tb"><span>${esc(title)}</span><span>${esc(label || "Example run")}</span></div><pre>${lines(hiTerm(run))}</pre></div>`;
 $("workCount").textContent = `${words(WORK.length)} tools`.replace(/^./, c => c.toUpperCase());
 $("entries").innerHTML = WORK.map((w, i) => {
   const a = dayNo(parse(w.from)), b = dayNo(parse(w.to));
@@ -442,8 +442,8 @@ $("entries").innerHTML = WORK.map((w, i) => {
   const links = `<p class="links">${w.links.map(l => `<a href="${l[1]}">${esc(l[0])}</a>`).join("")}${w.pending ? `<span class="pending">${esc(w.pending)}</span>` : ""}</p>`;
   const right = w.code
     ? `<div class="tabs" role="tablist" aria-label="The API on each day">${[9, 10, 11, 12].map(d => `<button type="button" role="tab" aria-selected="${d === 12}" data-d="${d}">Day ${d}</button>`).join("")}</div><div class="term num" data-code></div><p class="cap" data-cap></p>`
-    : term("terminal", w.run);
-  const extra = w.code ? `<div class="small-term">${term("terminal", w.run)}</div>` : "";
+    : term(w.file || "terminal", w.run, w.runLabel);
+  const extra = w.code ? `<div class="small-term">${term(w.file || "terminal", w.run, w.runLabel)}</div>` : "";
   return `<article class="row entry" aria-labelledby="w${i}"><div class="mg"><b>${days}</b>${dates}</div><div class="ct"><h3 id="w${i}">${esc(w.t)}</h3><p class="stack">${esc(w.stack)}</p><div class="ebody"><div class="txt">${w.body}${links}${extra}</div><div>${right}</div></div></div></article>`;
 }).join("");
 function showCode(wrap, d) {

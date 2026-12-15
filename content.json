@@ -2,20 +2,43 @@
  "_readme": "Written by hand. work: tools built (body is HTML, run is a real terminal session). code: the API on each day. now, tools: the Now section. notes: one-line notes for the calendar readout. errata: mistakes carried over from before notes had a Show column; new ones come from the notes via data.json.",
  "work": [
   {
+   "t": "Expense Tracker Frontend",
+   "from": "2026-12-12",
+   "to": "2026-12-15",
+   "stack": "React, Vite, fetch",
+   "body": "<p>A small React page for my Expense Tracker API. It lists every expense in a table and lets you add, edit and delete them, talking to the live API on Render. It is my first React project, deployed on Vercel.</p>\n  <h4>What it taught me</h4>\n  <ul><li><code>useEffect</code> with <code>[]</code> runs once. Putting the data itself in the array made an endless fetch loop.</li><li><code>fetch</code> does not fail on 400 or 422, so I check <code>res.ok</code> myself.</li><li>A browser blocks calls to another address unless the API allows it in CORS.</li><li>A <code>VITE_</code> environment variable lets the same code use the local API or the live one.</li></ul>\n  <p class=\"pending\">The API behind it sleeps when idle, so the first load can take around 50 seconds.</p>",
+   "runLabel": "Requests it sends",
+   "file": "browser to API",
+   "run": "GET    /expenses                                load the table\nPOST   /expenses {\"item\": \"tea\", \"amount\": 20}  add\nPATCH  /expenses/1?item=green tea&amount=25     edit\nDELETE /expenses/1                              delete",
+   "links": [
+    [
+     "Open the app",
+     "https://expense-tracker-frontend-lime-chi.vercel.app/"
+    ],
+    [
+     "Repository",
+     "https://github.com/kukganesh/expense-tracker-frontend"
+    ]
+   ]
+  },
+  {
    "t": "Expense Tracker API",
    "from": "2026-12-07",
-   "to": "2026-12-10",
+   "to": "2026-12-12",
    "stack": "FastAPI, Pydantic, SQLite",
    "code": true,
-   "body": "<p>A small REST API to add, list, update and delete expenses. It started as a dictionary in memory on day 9, and by day 12 it kept its data in SQLite, validated every request and returned the right status codes.</p>\n  <h4>What it taught me</h4>\n  <ul><li>Open a connection per request and close it in <code>finally</code>, because FastAPI runs requests on different threads.</li><li>Use <code>?</code> placeholders in every query, never f-strings.</li><li>Check data twice: <code>Field(gt=0)</code> in Pydantic and <code>CHECK (amount &gt; 0)</code> in the table.</li></ul>",
-   "run": "$ curl -X POST localhost:8000/expenses \\\n    -H \"Content-Type: application/json\" \\\n    -d '{\"item\": \"tea\", \"amount\": 20}'\n201 Created\n{\"id\": 1, \"item\": \"tea\", \"amount\": 20.0}\n\n$ curl localhost:8000/expenses/9\n404 {\"detail\": \"Expense not found\"}",
+   "body": "<p>A small REST API to add, list, update and delete expenses. It started as a dictionary in memory on day 9, and by day 12 it kept its data in SQLite, validated every request and returned the right status codes. On day 14 it went live on Render, and its CORS settings now let the React frontend call it.</p>\n  <h4>What it taught me</h4>\n  <ul><li>Open a connection per request and close it in <code>finally</code>, because FastAPI runs requests on different threads.</li><li>Use <code>?</code> placeholders in every query, never f-strings.</li><li>Check data twice: <code>Field(gt=0)</code> in Pydantic and <code>CHECK (amount &gt; 0)</code> in the table.</li></ul>\n  <p class=\"pending\">The free host sleeps after about 15 minutes idle, so the first request can take around 50 seconds.</p>",
+   "run": "$ curl https://expense-tracker-api-c9bu.onrender.com/expenses\n[{\"id\":1,\"item\":\"earphones\",\"amount\":1200.0},{\"id\":2,\"item\":\"laptop\",\"amount\":99999.0},{\"id\":3,\"item\":\"phone\",\"amount\":120000.0}]\n\n$ curl -X POST localhost:8000/expenses \\\n    -H \"Content-Type: application/json\" \\\n    -d '{\"item\": \"tea\", \"amount\": 20}'\n201 Created\n{\"id\": 1, \"item\": \"tea\", \"amount\": 20.0}\n\n$ curl localhost:8000/expenses/9\n404 {\"detail\": \"Expense not found\"}",
    "links": [
+    [
+     "Try it live",
+     "https://expense-tracker-api-c9bu.onrender.com/docs"
+    ],
     [
      "Repository",
      "https://github.com/kukganesh/expense-tracker-api"
     ]
-   ],
-   "pending": "Live demo once it's deployed"
+   ]
   },
   {
    "t": "SQLite expense CLI",
@@ -99,43 +122,67 @@
  "now": [
   [
    "Done",
-   "Expense Tracker API on SQLite, with a README and its own repository."
+   "Expense Tracker API live on Render, with a React frontend on Vercel that lists, adds, edits and deletes expenses."
   ],
   [
    "This week",
-   "Tests with pytest and FastAPI's <code>TestClient</code>, then deploy the API with a public link."
+   "Tests for the API with pytest, then JWT authentication."
   ],
   [
    "This week",
-   "Cold redos of the sliding-window problems: #3, #209 and #1004."
+   "Linked lists, started on day 17 with #206 and #876."
+  ],
+  [
+   "This week",
+   "Cold redo of #560 on Friday 18 Dec."
   ],
   [
    "Next",
-   "PATCH from a JSON body, and a monthly summary endpoint."
+   "Docker basics, and PostgreSQL in place of SQLite."
   ],
   [
    "Later",
-   "A React frontend for the API."
+   "PATCH from a JSON body, a monthly summary endpoint, and editing rows in place in the frontend."
   ]
  ],
  "tools": [
   [
    "Using",
-   "Python, FastAPI, Pydantic, SQL and SQLite, REST and HTTP, <code>requests</code>, Git and GitHub, data structures and algorithms"
+   "Python, FastAPI, Pydantic, SQL and SQLite, REST and HTTP, <code>requests</code>, React basics with Vite, Git and GitHub, Render and Vercel, data structures and algorithms"
   ],
   [
    "Learning",
-   "pytest, React"
+   "pytest, JWT authentication, linked lists"
   ],
   [
    "Next",
-   "Deployment, Docker"
+   "Docker, PostgreSQL"
   ]
  ],
  "notes": {
   "2026-11-29": "Wrote hello.py."
  },
  "errata": [
+  {
+   "day": 15,
+   "mistake": "React: `[expenses]` in the `useEffect` array made an endless fetch loop.",
+   "fix": "`[]` runs it once. Reload with a `loadExpenses()` function after add or delete."
+  },
+  {
+   "day": 15,
+   "mistake": "#278: used `n[mid]` as if `n` were an array.",
+   "fix": "`n` is a number: binary search the range `1..n` and pass `mid` straight in."
+  },
+  {
+   "day": 14,
+   "mistake": "#560: recorded the prefix before the lookup, and added 1 instead of the number of matches.",
+   "fix": "Look up `total - k` first, then record. Add `d[total - k]`."
+  },
+  {
+   "day": 13,
+   "mistake": "#209: recorded the window length after the `while` loop, when the window was already too small.",
+   "fix": "Record inside the loop while the sum is still `>= target`, then shrink."
+  },
   {
    "day": 12,
    "mistake": "#567: sorted every window to compare it with the pattern.",
