@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T14:42:14+05:30",
+ "generated": "2026-12-17T00:29:18+05:30",
  "today": "2026-12-16",
  "plan": {
   "start": "2026-11-29",
@@ -23,9 +23,15 @@
   "2026-12-13": 2,
   "2026-12-14": 2,
   "2026-12-15": 14,
-  "2026-12-16": 1
+  "2026-12-16": 2
  },
  "latest": [
+  {
+   "sha": "c5405de",
+   "message": "add Day 18 notes",
+   "repo": "python-week3",
+   "date": "2026-12-16T22:24:54+05:30"
+  },
   {
    "sha": "2d4aa38",
    "message": "add day 18 leetcode files",
@@ -49,12 +55,6 @@
    "message": "update app.css",
    "repo": "expense-tracker-frontend",
    "date": "2026-12-15T22:25:28+05:30"
-  },
-  {
-   "sha": "60b9570",
-   "message": "update day 17 leetcode files",
-   "repo": "python-week3",
-   "date": "2026-12-15T22:11:07+05:30"
   }
  ],
  "problems": [
@@ -705,6 +705,16 @@
    "num": 19,
    "title": "Remove Nth Node From End of List",
    "slug": "remove-nth-node-from-end-of-list",
+   "pattern": "Two pointers",
+   "patternGuessed": true,
+   "first": "2026-12-16",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 234,
+   "title": "Palindrome Linked List",
+   "slug": "palindrome-linked-list",
    "pattern": "Two pointers",
    "patternGuessed": true,
    "first": "2026-12-16",
