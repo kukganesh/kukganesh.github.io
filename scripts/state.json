@@ -272,6 +272,14 @@
    ],
    "title": "Happy Number"
   },
+  "203": {
+   "slug": "remove-linked-list-elements",
+   "tags": [
+    "Linked List",
+    "Recursion"
+   ],
+   "title": "Remove Linked List Elements"
+  },
   "205": {
    "slug": "isomorphic-strings",
    "tags": [
@@ -543,6 +551,15 @@
    ],
    "title": "Plus One"
   },
+  "682": {
+   "slug": "baseball-game",
+   "tags": [
+    "Array",
+    "Stack",
+    "Simulation"
+   ],
+   "title": "Baseball Game"
+  },
   "69": {
    "slug": "sqrtx",
    "tags": [
@@ -576,6 +593,14 @@
     "Monotonic Stack"
    ],
    "title": "Daily Temperatures"
+  },
+  "744": {
+   "slug": "find-smallest-letter-greater-than-target",
+   "tags": [
+    "Array",
+    "Binary Search"
+   ],
+   "title": "Find Smallest Letter Greater Than Target"
   },
   "771": {
    "slug": "jewels-and-stones",
