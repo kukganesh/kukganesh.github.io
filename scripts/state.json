@@ -620,6 +620,13 @@
    ],
    "title": "Jewels and Stones"
   },
+  "83": {
+   "slug": "remove-duplicates-from-sorted-list",
+   "tags": [
+    "Linked List"
+   ],
+   "title": "Remove Duplicates from Sorted List"
+  },
   "844": {
    "slug": "backspace-string-compare",
    "tags": [
@@ -629,6 +636,15 @@
     "Simulation"
    ],
    "title": "Backspace String Compare"
+  },
+  "852": {
+   "slug": "peak-index-in-a-mountain-array",
+   "tags": [
+    "Array",
+    "Binary Search",
+    "Ternary Search"
+   ],
+   "title": "Peak Index in a Mountain Array"
   },
   "876": {
    "slug": "middle-of-the-linked-list",

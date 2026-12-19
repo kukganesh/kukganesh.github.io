@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T13:21:11+05:30",
+ "generated": "2026-12-19T23:58:37+05:30",
  "today": "2026-12-19",
  "plan": {
   "start": "2026-11-29",
@@ -26,9 +26,15 @@
   "2026-12-16": 4,
   "2026-12-17": 13,
   "2026-12-18": 1,
-  "2026-12-19": 4
+  "2026-12-19": 5
  },
  "latest": [
+  {
+   "sha": "bfb2372",
+   "message": "Week 3: README and notes for days 20 and 21",
+   "repo": "python-week3",
+   "date": "2026-12-19T21:10:31+05:30"
+  },
   {
    "sha": "8f5c347",
    "message": "README: tests",
@@ -52,12 +58,6 @@
    "message": "Update problems_list.md",
    "repo": "python-week3",
    "date": "2026-12-19T11:06:11+05:30"
-  },
-  {
-   "sha": "76be3c1",
-   "message": "add day20 leetcode files",
-   "repo": "python-week3",
-   "date": "2026-12-18T21:41:01+05:30"
   }
  ],
  "problems": [
@@ -794,6 +794,26 @@
    "redos": [
     "2026-12-19"
    ],
+   "redoLater": false
+  },
+  {
+   "num": 83,
+   "title": "Remove Duplicates from Sorted List",
+   "slug": "remove-duplicates-from-sorted-list",
+   "pattern": "Linked lists",
+   "patternGuessed": true,
+   "first": "2026-12-19",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 852,
+   "title": "Peak Index in a Mountain Array",
+   "slug": "peak-index-in-a-mountain-array",
+   "pattern": "Binary search",
+   "patternGuessed": true,
+   "first": "2026-12-19",
+   "redos": [],
    "redoLater": false
   }
  ],
