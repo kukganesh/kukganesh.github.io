@@ -500,6 +500,16 @@
    ],
    "title": "Group Anagrams"
   },
+  "496": {
+   "slug": "next-greater-element-i",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Stack",
+    "Monotonic Stack"
+   ],
+   "title": "Next Greater Element I"
+  },
   "53": {
    "slug": "maximum-subarray",
    "tags": [

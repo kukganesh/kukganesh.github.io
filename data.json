@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T05:11:28+05:30",
+ "generated": "2026-12-19T13:21:11+05:30",
  "today": "2026-12-19",
  "plan": {
   "start": "2026-11-29",
@@ -25,38 +25,39 @@
   "2026-12-15": 14,
   "2026-12-16": 4,
   "2026-12-17": 13,
-  "2026-12-18": 1
+  "2026-12-18": 1,
+  "2026-12-19": 4
  },
  "latest": [
+  {
+   "sha": "8f5c347",
+   "message": "README: tests",
+   "repo": "expense-tracker-api",
+   "date": "2026-12-19T11:59:17+05:30"
+  },
+  {
+   "sha": "23bf6c6",
+   "message": "Add pytest tests for register, login and per-user expenses",
+   "repo": "expense-tracker-api",
+   "date": "2026-12-19T11:57:26+05:30"
+  },
+  {
+   "sha": "52dc7c9",
+   "message": "add day 21 leetcode files",
+   "repo": "python-week3",
+   "date": "2026-12-19T11:34:06+05:30"
+  },
+  {
+   "sha": "133f5a6",
+   "message": "Update problems_list.md",
+   "repo": "python-week3",
+   "date": "2026-12-19T11:06:11+05:30"
+  },
   {
    "sha": "76be3c1",
    "message": "add day20 leetcode files",
    "repo": "python-week3",
    "date": "2026-12-18T21:41:01+05:30"
-  },
-  {
-   "sha": "e8590c6",
-   "message": "Fix Logout button: call logout",
-   "repo": "expense-tracker-frontend",
-   "date": "2026-12-17T23:06:56+05:30"
-  },
-  {
-   "sha": "bc93c30",
-   "message": "add day19 notes",
-   "repo": "python-week3",
-   "date": "2026-12-17T23:01:26+05:30"
-  },
-  {
-   "sha": "228f809",
-   "message": "Merge pull request #2 from kukganesh/jwt-login",
-   "repo": "expense-tracker-frontend",
-   "date": "2026-12-17T22:57:10+05:30"
-  },
-  {
-   "sha": "b95efc2",
-   "message": "Merge pull request #2 from kukganesh/jwt-auth",
-   "repo": "expense-tracker-api",
-   "date": "2026-12-17T22:56:08+05:30"
   }
  ],
  "problems": [
@@ -686,7 +687,9 @@
    "pattern": "Linked lists",
    "patternGuessed": false,
    "first": "2026-12-15",
-   "redos": [],
+   "redos": [
+    "2026-12-19"
+   ],
    "redoLater": false
   },
   {
@@ -779,6 +782,18 @@
    "patternGuessed": true,
    "first": "2026-12-17",
    "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 496,
+   "title": "Next Greater Element I",
+   "slug": "next-greater-element-i",
+   "pattern": "Stack",
+   "patternGuessed": true,
+   "first": "2026-12-18",
+   "redos": [
+    "2026-12-19"
+   ],
    "redoLater": false
   }
  ],
