@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T23:05:59+05:30",
+ "generated": "2026-12-20T23:15:08+05:30",
  "today": "2026-12-20",
  "plan": {
   "start": "2026-11-29",
@@ -27,9 +27,21 @@
   "2026-12-17": 13,
   "2026-12-18": 1,
   "2026-12-19": 5,
-  "2026-12-20": 4
+  "2026-12-20": 6
  },
  "latest": [
+  {
+   "sha": "e3c2ab3",
+   "message": "Add day 1 list: 217 Contains Duplicate",
+   "repo": "python-week1",
+   "date": "2026-12-20T23:14:26+05:30"
+  },
+  {
+   "sha": "bd3396a",
+   "message": "Fix day 13 list: 155 Min Stack, not 105",
+   "repo": "python-week2",
+   "date": "2026-12-20T23:14:01+05:30"
+  },
   {
    "sha": "4fcd9f4",
    "message": "README: Docker",
@@ -47,21 +59,19 @@
    "message": "add day22 leetcode files",
    "repo": "python-week4",
    "date": "2026-12-20T22:41:56+05:30"
-  },
-  {
-   "sha": "4f2f975",
-   "message": "Initial commit",
-   "repo": "python-week4",
-   "date": "2026-12-20T21:00:49+05:30"
-  },
-  {
-   "sha": "bfb2372",
-   "message": "Week 3: README and notes for days 20 and 21",
-   "repo": "python-week3",
-   "date": "2026-12-19T21:10:31+05:30"
   }
  ],
  "problems": [
+  {
+   "num": 217,
+   "title": "Contains Duplicate",
+   "slug": "contains-duplicate",
+   "pattern": "Hashmaps and sets",
+   "patternGuessed": true,
+   "first": "2026-11-29",
+   "redos": [],
+   "redoLater": false
+  },
   {
    "num": 1,
    "title": "Two Sum",
@@ -559,11 +569,11 @@
    "redoLater": false
   },
   {
-   "num": 105,
-   "title": "Construct Binary Tree from Preorder and Inorder Traversal",
-   "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
-   "pattern": "Hashmaps and sets",
-   "patternGuessed": true,
+   "num": 155,
+   "title": "Min Stack",
+   "slug": "min-stack",
+   "pattern": "Stack",
+   "patternGuessed": false,
    "first": "2026-12-11",
    "redos": [],
    "redoLater": false
@@ -824,7 +834,7 @@
    "title": "Maximum Depth of Binary Tree",
    "slug": "maximum-depth-of-binary-tree",
    "pattern": "Trees",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-20",
    "redos": [],
    "redoLater": false
@@ -834,7 +844,7 @@
    "title": "Invert Binary Tree",
    "slug": "invert-binary-tree",
    "pattern": "Trees",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-20",
    "redos": [],
    "redoLater": false
@@ -843,8 +853,8 @@
    "num": 509,
    "title": "Fibonacci Number",
    "slug": "fibonacci-number",
-   "pattern": "Dynamic programming",
-   "patternGuessed": true,
+   "pattern": "Recursion",
+   "patternGuessed": false,
    "first": "2026-12-20",
    "redos": [],
    "redoLater": false

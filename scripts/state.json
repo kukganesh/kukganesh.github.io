@@ -241,6 +241,14 @@
    ],
    "title": "Longest Subarray of 1's After Deleting One Element"
   },
+  "155": {
+   "slug": "min-stack",
+   "tags": [
+    "Stack",
+    "Design"
+   ],
+   "title": "Min Stack"
+  },
   "167": {
    "slug": "two-sum-ii-input-array-is-sorted",
    "tags": [
@@ -338,6 +346,15 @@
     "Recursion"
    ],
    "title": "Merge Two Sorted Lists"
+  },
+  "217": {
+   "slug": "contains-duplicate",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Sorting"
+   ],
+   "title": "Contains Duplicate"
   },
   "219": {
    "slug": "contains-duplicate-ii",
