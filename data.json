@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T04:30:02+05:30",
+ "generated": "2026-12-20T23:05:59+05:30",
  "today": "2026-12-20",
  "plan": {
   "start": "2026-11-29",
@@ -26,38 +26,39 @@
   "2026-12-16": 4,
   "2026-12-17": 13,
   "2026-12-18": 1,
-  "2026-12-19": 5
+  "2026-12-19": 5,
+  "2026-12-20": 4
  },
  "latest": [
+  {
+   "sha": "4fcd9f4",
+   "message": "README: Docker",
+   "repo": "expense-tracker-api",
+   "date": "2026-12-20T22:57:04+05:30"
+  },
+  {
+   "sha": "70d4b02",
+   "message": "Add Dockerfile and .dockerignore",
+   "repo": "expense-tracker-api",
+   "date": "2026-12-20T22:55:42+05:30"
+  },
+  {
+   "sha": "7d910e4",
+   "message": "add day22 leetcode files",
+   "repo": "python-week4",
+   "date": "2026-12-20T22:41:56+05:30"
+  },
+  {
+   "sha": "4f2f975",
+   "message": "Initial commit",
+   "repo": "python-week4",
+   "date": "2026-12-20T21:00:49+05:30"
+  },
   {
    "sha": "bfb2372",
    "message": "Week 3: README and notes for days 20 and 21",
    "repo": "python-week3",
    "date": "2026-12-19T21:10:31+05:30"
-  },
-  {
-   "sha": "8f5c347",
-   "message": "README: tests",
-   "repo": "expense-tracker-api",
-   "date": "2026-12-19T11:59:17+05:30"
-  },
-  {
-   "sha": "23bf6c6",
-   "message": "Add pytest tests for register, login and per-user expenses",
-   "repo": "expense-tracker-api",
-   "date": "2026-12-19T11:57:26+05:30"
-  },
-  {
-   "sha": "52dc7c9",
-   "message": "add day 21 leetcode files",
-   "repo": "python-week3",
-   "date": "2026-12-19T11:34:06+05:30"
-  },
-  {
-   "sha": "133f5a6",
-   "message": "Update problems_list.md",
-   "repo": "python-week3",
-   "date": "2026-12-19T11:06:11+05:30"
   }
  ],
  "problems": [
@@ -655,9 +656,11 @@
    "title": "Merge Two Sorted Lists",
    "slug": "merge-two-sorted-lists",
    "pattern": "Linked lists",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-15",
-   "redos": [],
+   "redos": [
+    "2026-12-20"
+   ],
    "redoLater": false
   },
   {
@@ -674,8 +677,8 @@
    "num": 141,
    "title": "Linked List Cycle",
    "slug": "linked-list-cycle",
-   "pattern": "Two pointers",
-   "patternGuessed": true,
+   "pattern": "Linked lists",
+   "patternGuessed": false,
    "first": "2026-12-15",
    "redos": [],
    "redoLater": false
@@ -716,8 +719,8 @@
    "num": 19,
    "title": "Remove Nth Node From End of List",
    "slug": "remove-nth-node-from-end-of-list",
-   "pattern": "Two pointers",
-   "patternGuessed": true,
+   "pattern": "Linked lists",
+   "patternGuessed": false,
    "first": "2026-12-16",
    "redos": [],
    "redoLater": false
@@ -726,8 +729,8 @@
    "num": 234,
    "title": "Palindrome Linked List",
    "slug": "palindrome-linked-list",
-   "pattern": "Two pointers",
-   "patternGuessed": true,
+   "pattern": "Linked lists",
+   "patternGuessed": false,
    "first": "2026-12-16",
    "redos": [],
    "redoLater": false
@@ -736,8 +739,8 @@
    "num": 739,
    "title": "Daily Temperatures",
    "slug": "daily-temperatures",
-   "pattern": "Stack",
-   "patternGuessed": true,
+   "pattern": "Monotonic stack",
+   "patternGuessed": false,
    "first": "2026-12-16",
    "redos": [
     "2026-12-18"
@@ -749,7 +752,7 @@
    "title": "Remove All Adjacent Duplicates In String",
    "slug": "remove-all-adjacent-duplicates-in-string",
    "pattern": "Stack",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-16",
    "redos": [],
    "redoLater": false
@@ -759,7 +762,7 @@
    "title": "Remove Linked List Elements",
    "slug": "remove-linked-list-elements",
    "pattern": "Linked lists",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-17",
    "redos": [],
    "redoLater": false
@@ -769,7 +772,7 @@
    "title": "Baseball Game",
    "slug": "baseball-game",
    "pattern": "Stack",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-17",
    "redos": [],
    "redoLater": false
@@ -779,7 +782,7 @@
    "title": "Find Smallest Letter Greater Than Target",
    "slug": "find-smallest-letter-greater-than-target",
    "pattern": "Binary search",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-17",
    "redos": [],
    "redoLater": false
@@ -788,8 +791,8 @@
    "num": 496,
    "title": "Next Greater Element I",
    "slug": "next-greater-element-i",
-   "pattern": "Stack",
-   "patternGuessed": true,
+   "pattern": "Monotonic stack",
+   "patternGuessed": false,
    "first": "2026-12-18",
    "redos": [
     "2026-12-19"
@@ -801,7 +804,7 @@
    "title": "Remove Duplicates from Sorted List",
    "slug": "remove-duplicates-from-sorted-list",
    "pattern": "Linked lists",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-19",
    "redos": [],
    "redoLater": false
@@ -811,8 +814,38 @@
    "title": "Peak Index in a Mountain Array",
    "slug": "peak-index-in-a-mountain-array",
    "pattern": "Binary search",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-19",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 104,
+   "title": "Maximum Depth of Binary Tree",
+   "slug": "maximum-depth-of-binary-tree",
+   "pattern": "Trees",
+   "patternGuessed": true,
+   "first": "2026-12-20",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 226,
+   "title": "Invert Binary Tree",
+   "slug": "invert-binary-tree",
+   "pattern": "Trees",
+   "patternGuessed": true,
+   "first": "2026-12-20",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 509,
+   "title": "Fibonacci Number",
+   "slug": "fibonacci-number",
+   "pattern": "Dynamic programming",
+   "patternGuessed": true,
+   "first": "2026-12-20",
    "redos": [],
    "redoLater": false
   }

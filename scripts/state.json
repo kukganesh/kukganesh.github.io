@@ -98,6 +98,16 @@
    ],
    "title": "Max Consecutive Ones III"
   },
+  "104": {
+   "slug": "maximum-depth-of-binary-tree",
+   "tags": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+   ],
+   "title": "Maximum Depth of Binary Tree"
+  },
   "1047": {
    "slug": "remove-all-adjacent-duplicates-in-string",
    "tags": [
@@ -335,6 +345,16 @@
    ],
    "title": "Contains Duplicate II"
   },
+  "226": {
+   "slug": "invert-binary-tree",
+   "tags": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+   ],
+   "title": "Invert Binary Tree"
+  },
   "234": {
    "slug": "palindrome-linked-list",
    "tags": [
@@ -521,6 +541,16 @@
     "Monotonic Stack"
    ],
    "title": "Next Greater Element I"
+  },
+  "509": {
+   "slug": "fibonacci-number",
+   "tags": [
+    "Math",
+    "Dynamic Programming",
+    "Recursion",
+    "Memoization"
+   ],
+   "title": "Fibonacci Number"
   },
   "53": {
    "slug": "maximum-subarray",
