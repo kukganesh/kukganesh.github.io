@@ -4,12 +4,12 @@
   {
    "t": "Expense Tracker Frontend",
    "from": "2026-12-12",
-   "to": "2026-12-15",
-   "stack": "React, Vite, fetch",
-   "body": "<p>A small React page for my Expense Tracker API. It lists every expense in a table and lets you add, edit and delete them, talking to the live API on Render. It is my first React project, deployed on Vercel.</p>\n  <h4>What it taught me</h4>\n  <ul><li><code>useEffect</code> with <code>[]</code> runs once. Putting the data itself in the array made an endless fetch loop.</li><li><code>fetch</code> does not fail on 400 or 422, so I check <code>res.ok</code> myself.</li><li>A browser blocks calls to another address unless the API allows it in CORS.</li><li>A <code>VITE_</code> environment variable lets the same code use the local API or the live one.</li></ul>\n  <p class=\"pending\">The API behind it sleeps when idle, so the first load can take around 50 seconds.</p>",
+   "to": "2026-12-17",
+   "stack": "React, Vite, fetch, JWT login",
+   "body": "<p>A small React page for my Expense Tracker API, deployed on Vercel. It lists your expenses in a table and lets you add, edit and delete them. Since day 19 it has register and login: it keeps the token, sends it with every request, and logs you out when the token expires. It is my first React project.</p>\n  <h4>What it taught me</h4>\n  <ul><li><code>useEffect(..., [token])</code> loads the list after login. Calling it straight after <code>setToken</code> would still use the old, empty token.</li><li>A locked API answers with an error object. Saving that as the list crashed the page, so I check <code>res.ok</code> first.</li><li><code>useEffect</code> with <code>[]</code> runs once. Putting the data itself in the array made an endless fetch loop.</li><li>A browser blocks calls to another address unless the API allows it in CORS.</li></ul>\n  <p class=\"pending\">The API behind it sleeps when idle, so the first load can take around 50 seconds, and its data can reset, so you may need to register again.</p>",
    "runLabel": "Requests it sends",
    "file": "browser to API",
-   "run": "GET    /expenses                                load the table\nPOST   /expenses {\"item\": \"tea\", \"amount\": 20}  add\nPATCH  /expenses/1?item=green tea&amount=25     edit\nDELETE /expenses/1                              delete",
+   "run": "POST   /register  {username, password}           sign up\nPOST   /login     {username, password}           get a token\nGET    /expenses                                 load the table\nPOST   /expenses  {\"item\": \"tea\", \"amount\": 20}  add\nPATCH  /expenses/1?item=green tea&amount=25      edit\nDELETE /expenses/1                               delete\n\nEvery /expenses call sends  Authorization: Bearer <token>",
    "links": [
     [
      "Open the app",
@@ -24,11 +24,11 @@
   {
    "t": "Expense Tracker API",
    "from": "2026-12-07",
-   "to": "2026-12-12",
-   "stack": "FastAPI, Pydantic, SQLite",
+   "to": "2026-12-20",
+   "stack": "FastAPI, SQLite, JWT, pytest, Docker",
    "code": true,
-   "body": "<p>A small REST API to add, list, update and delete expenses. It started as a dictionary in memory on day 9, and by day 12 it kept its data in SQLite, validated every request and returned the right status codes. On day 14 it went live on Render, and its CORS settings now let the React frontend call it.</p>\n  <h4>What it taught me</h4>\n  <ul><li>Open a connection per request and close it in <code>finally</code>, because FastAPI runs requests on different threads.</li><li>Use <code>?</code> placeholders in every query, never f-strings.</li><li>Check data twice: <code>Field(gt=0)</code> in Pydantic and <code>CHECK (amount &gt; 0)</code> in the table.</li></ul>\n  <p class=\"pending\">The free host sleeps after about 15 minutes idle, so the first request can take around 50 seconds.</p>",
-   "run": "$ curl https://expense-tracker-api-c9bu.onrender.com/expenses\n[{\"id\":1,\"item\":\"earphones\",\"amount\":1200.0},{\"id\":2,\"item\":\"laptop\",\"amount\":99999.0},{\"id\":3,\"item\":\"phone\",\"amount\":120000.0}]\n\n$ curl -X POST localhost:8000/expenses \\\n    -H \"Content-Type: application/json\" \\\n    -d '{\"item\": \"tea\", \"amount\": 20}'\n201 Created\n{\"id\": 1, \"item\": \"tea\", \"amount\": 20.0}\n\n$ curl localhost:8000/expenses/9\n404 {\"detail\": \"Expense not found\"}",
+   "body": "<p>A REST API for tracking expenses. It started on day 9 as a dictionary in memory, kept its data in SQLite with proper status codes by day 12, and went live on Render on day 14. In week 3 it got accounts: passwords hashed with bcrypt, a login that returns a JWT, and every expense tied to its owner, so each user only ever sees their own. Six pytest tests check that, and on day 22 it got a Dockerfile.</p>\n  <h4>What it taught me</h4>\n  <ul><li>The user id comes from the token, never from the request, so nobody can ask for someone else's data.</li><li>A JWT is signed, not hidden. Anyone can read it, so it never holds a password, and the signing key lives in an environment variable.</li><li><code>Depends(get_current_user)</code> checks the token before the endpoint runs. A 401 there means the endpoint never starts.</li><li>One database connection per request, closed in <code>finally</code>, and <code>?</code> placeholders in every query.</li><li>Work on a branch while a change would break the live site, then merge.</li></ul>\n  <p class=\"pending\">The free host sleeps after about 15 minutes idle, so the first request can take around 50 seconds, and its data can reset.</p>",
+   "run": "$ curl https://expense-tracker-api-c9bu.onrender.com/expenses\n401 {\"detail\":\"Not authenticated\"}\n\n$ curl -X POST localhost:8000/register \\\n    -H \"Content-Type: application/json\" \\\n    -d '{\"username\": \"ganesh\", \"password\": \"secret123\"}'\n201 {\"id\": 1, \"username\": \"ganesh\"}\n\n$ curl -X POST localhost:8000/login \\\n    -H \"Content-Type: application/json\" \\\n    -d '{\"username\": \"ganesh\", \"password\": \"secret123\"}'\n200 {\"access_token\": \"eyJhbGciOi...\", \"token_type\": \"bearer\"}\n\n$ curl -X POST localhost:8000/expenses \\\n    -H \"Authorization: Bearer eyJhbGciOi...\" \\\n    -H \"Content-Type: application/json\" \\\n    -d '{\"item\": \"tea\", \"amount\": 20}'\n201 {\"id\": 1, \"item\": \"tea\", \"amount\": 20.0, \"user_id\": 1}",
    "links": [
     [
      "Try it live",
@@ -117,52 +117,82 @@
    "f": "expense-tracker-api/main.py",
    "w": "Day 12: one helper, rows as JSON objects, and the connection always closed.",
    "src": "def get_conn():\n    conn = sqlite3.connect(DB_PATH)\n    conn.row_factory = sqlite3.Row\n    return conn\n\n@app.get(\"/expenses/{expense_id}\")\ndef getById(expense_id : int) :\n    conn = get_conn()\n    try :\n        cur = conn.cursor()\n        cur.execute(\"SELECT * FROM expenses WHERE id = ?\" , (expense_id,))\n        ...\n    finally:\n        conn.close()"
+  },
+  "19": {
+   "f": "expense-tracker-api/main.py, with accounts",
+   "w": "Day 19: the user id comes from the token, and every query is limited to that user.",
+   "src": "def get_current_user(creds: HTTPAuthorizationCredentials = Depends(bearer)):\n    try :\n        payload = jwt.decode(creds.credentials, SECRET_KEY, algorithms=[\"HS256\"])\n    except jwt.PyJWTError:\n            raise HTTPException(status_code=401, detail=\"Invalid or expired token\")\n    return int(payload[\"sub\"])\n\n@app.get(\"/expenses\")\ndef root(user_id: int = Depends(get_current_user)):\n    conn = get_conn()\n    try :\n        cur = conn.cursor()\n        cur.execute(\"SELECT * FROM expenses WHERE user_id = ?\", (user_id,   ))\n        rows = cur.fetchall()\n        return [dict(r) for r in rows]\n    finally:\n        conn.close()"
   }
  },
  "now": [
   [
    "Done",
-   "Expense Tracker API live on Render, with a React frontend on Vercel that lists, adds, edits and deletes expenses."
+   "Accounts for the expense API: bcrypt passwords, JWT login, per-user expenses, six pytest tests and a Dockerfile. The React page has register and login, and both are live."
   ],
   [
    "This week",
-   "Tests for the API with pytest, then JWT authentication."
+   "A first AI project: a RAG app, built on the same pieces as the expense API (FastAPI, login, a database, deployment)."
   ],
   [
    "This week",
-   "Linked lists, started on day 17 with #206 and #876."
+   "Resume and GitHub cleanup, then start applying for internships."
   ],
   [
    "This week",
-   "Cold redo of #560 on Friday 18 Dec."
+   "Recursion and trees, plus the scheduled cold redos."
   ],
   [
    "Next",
-   "Docker basics, and PostgreSQL in place of SQLite."
+   "PostgreSQL in place of SQLite, so data survives a restart."
   ],
   [
    "Later",
-   "PATCH from a JSON body, a monthly summary endpoint, and editing rows in place in the frontend."
+   "PATCH from a JSON body, and a monthly summary endpoint."
   ]
  ],
  "tools": [
   [
    "Using",
-   "Python, FastAPI, Pydantic, SQL and SQLite, REST and HTTP, <code>requests</code>, React basics with Vite, Git and GitHub, Render and Vercel, data structures and algorithms"
+   "Python, FastAPI, Pydantic, SQL and SQLite, JWT and bcrypt, pytest, REST and HTTP, React with Vite, Git and GitHub, Render and Vercel, data structures and algorithms"
   ],
   [
    "Learning",
-   "pytest, JWT authentication, linked lists"
+   "Docker, recursion and trees"
   ],
   [
    "Next",
-   "Docker, PostgreSQL"
+   "RAG and LLM APIs, PostgreSQL"
   ]
  ],
  "notes": {
   "2026-11-29": "Wrote hello.py."
  },
  "errata": [
+  {
+   "day": 19,
+   "mistake": "`get_current_user`: wrote `HTTPException(...)` without `raise`, so a bad token crashed with a 500.",
+   "fix": "`raise HTTPException(...)`. Building the error does nothing until it is raised."
+  },
+  {
+   "day": 19,
+   "mistake": "Checked who owns an expense before checking that it exists.",
+   "fix": "Check \"not found\" first, or a missing row crashes with a 500."
+  },
+  {
+   "day": 19,
+   "mistake": "React: `expenses.map is not a function` after the API was locked.",
+   "fix": "The API sent an error object. Check `res.ok` before saving the list."
+  },
+  {
+   "day": 18,
+   "mistake": "`/register` had no `conn.commit()`, so every new user got id 1.",
+   "fix": "Commit after the INSERT."
+  },
+  {
+   "day": 18,
+   "mistake": "#19: crashed when the node to remove was the head.",
+   "fix": "Put a dummy node before the head."
+  },
   {
    "day": 15,
    "mistake": "React: `[expenses]` in the `useEffect` array made an endless fetch loop.",

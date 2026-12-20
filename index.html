@@ -334,6 +334,7 @@ const COMMITS = D.commits;
 const SNAP = D.latest.map(c => [c.sha, c.message, c.repo, c.date]);
 const { work: WORK, code: CODE, now: NOW, tools: TOOLS } = C;
 const NOTES = C.notes || {};
+const DAYS_CODE = Object.keys(CODE).map(Number).sort((a, b) => a - b);
 const ERRATA = [...(C.errata || []), ...(D.mistakes || [])];
 
 /* ======================= helpers ======================= */
@@ -428,7 +429,7 @@ function hiPy(src) {
   return src.split("\n").map(line => {
     const e = esc(line);
     if (triple || line.includes('"""')) { const was = triple; if ((line.match(/"""/g) || []).length % 2) triple = !triple; if (was) return `<span class="ts">${e}</span>`; const at = e.indexOf("&quot;&quot;&quot;"); return at < 0 ? e : e.slice(0, at) + `<span class="ts">${e.slice(at)}</span>`; }
-    return e.replace(/(&quot;(?:(?!&quot;).)*&quot;)|(#.*$)|\b(def|return|if|else|try|finally|class|global|raise|import|from|not|None|and|or)\b/g, (m, s, c, k) => s ? `<span class="ts">${s}</span>` : c ? `<span class="tc">${c}</span>` : `<span class="tk">${k}</span>`);
+    return e.replace(/(&quot;(?:(?!&quot;).)*&quot;)|(#.*$)|\b(def|return|if|else|try|finally|class|global|raise|import|from|not|None|and|or|except|with|as)\b/g, (m, s, c, k) => s ? `<span class="ts">${s}</span>` : c ? `<span class="tc">${c}</span>` : `<span class="tk">${k}</span>`);
   });
 }
 const hiTerm = src => src.split("\n").map(l => { if (/^[>$] /.test(l)) return `<span class="tp">${esc(l[0])}</span>${esc(l.slice(1))}`; if (/^\d{3}\b/.test(l)) return `<span class="to">${l.slice(0, 3)}</span>${esc(l.slice(3))}`; return esc(l); });
@@ -441,7 +442,7 @@ $("entries").innerHTML = WORK.map((w, i) => {
   const dates = w.from === w.to ? short(parse(w.from)) : `${parse(w.from).getDate()} to ${short(parse(w.to))}`;
   const links = `<p class="links">${w.links.map(l => `<a href="${l[1]}">${esc(l[0])}</a>`).join("")}${w.pending ? `<span class="pending">${esc(w.pending)}</span>` : ""}</p>`;
   const right = w.code
-    ? `<div class="tabs" role="tablist" aria-label="The API on each day">${[9, 10, 11, 12].map(d => `<button type="button" role="tab" aria-selected="${d === 12}" data-d="${d}">Day ${d}</button>`).join("")}</div><div class="term num" data-code></div><p class="cap" data-cap></p>`
+    ? `<div class="tabs" role="tablist" aria-label="The API on each day">${DAYS_CODE.map(d => `<button type="button" role="tab" aria-selected="${d === DAYS_CODE.at(-1)}" data-d="${d}">Day ${d}</button>`).join("")}</div><div class="term num" data-code></div><p class="cap" data-cap></p>`
     : term(w.file || "terminal", w.run, w.runLabel);
   const extra = w.code ? `<div class="small-term">${term(w.file || "terminal", w.run, w.runLabel)}</div>` : "";
   return `<article class="row entry" aria-labelledby="w${i}"><div class="mg"><b>${days}</b>${dates}</div><div class="ct"><h3 id="w${i}">${esc(w.t)}</h3><p class="stack">${esc(w.stack)}</p><div class="ebody"><div class="txt">${w.body}${links}${extra}</div><div>${right}</div></div></div></article>`;
@@ -452,7 +453,7 @@ function showCode(wrap, d) {
   wrap.querySelector("[data-cap]").textContent = c.w;
   wrap.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", String(+b.dataset.d === d)));
 }
-document.querySelectorAll("[data-code]").forEach(b => showCode(b.parentElement, 12));
+document.querySelectorAll("[data-code]").forEach(b => showCode(b.parentElement, DAYS_CODE.at(-1)));
 $("entries").addEventListener("click", e => { const t = e.target.closest(".tabs button"); if (t) showCode(t.closest(".tabs").parentElement, +t.dataset.d); });
 $("entries").addEventListener("keydown", e => {
   const t = e.target.closest(".tabs button"); if (!t || !["ArrowLeft","ArrowRight"].includes(e.key)) return;
