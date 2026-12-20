@@ -2,6 +2,7 @@
  "patterns": {
   "1": "Hashmaps and sets",
   "1004": "Variable window",
+  "104": "Trees",
   "1047": "Stack",
   "11": "Two pointers",
   "121": "One pass",
@@ -28,6 +29,7 @@
   "209": "Variable window",
   "21": "Linked lists",
   "219": "Hashmaps and sets",
+  "226": "Trees",
   "234": "Linked lists",
   "238": "Prefix and suffix products",
   "242": "Hashmaps and sets",
@@ -48,6 +50,7 @@
   "438": "Fixed window",
   "49": "Hashmaps and sets",
   "496": "Monotonic stack",
+  "509": "Recursion",
   "53": "One pass",
   "560": "Prefix sum with a hashmap",
   "567": "Fixed window",
