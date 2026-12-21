@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T14:20:24+05:30",
+ "generated": "2026-12-21T23:28:24+05:30",
  "today": "2026-12-21",
  "plan": {
   "start": "2026-11-29",
@@ -28,38 +28,38 @@
   "2026-12-18": 1,
   "2026-12-19": 5,
   "2026-12-20": 6,
-  "2026-12-21": 1
+  "2026-12-21": 14
  },
  "latest": [
   {
-   "sha": "45bb545",
-   "message": "add day22 notes",
+   "sha": "b369ff1",
+   "message": "update problems_list.md (day23)",
    "repo": "python-week4",
-   "date": "2026-12-21T12:20:29+05:30"
+   "date": "2026-12-21T21:50:10+05:30"
   },
   {
-   "sha": "e3c2ab3",
-   "message": "Add day 1 list: 217 Contains Duplicate",
-   "repo": "python-week1",
-   "date": "2026-12-20T23:14:26+05:30"
+   "sha": "af0e88e",
+   "message": "rearrange day23 folder",
+   "repo": "python-week4",
+   "date": "2026-12-21T21:20:24+05:30"
   },
   {
-   "sha": "bd3396a",
-   "message": "Fix day 13 list: 155 Min Stack, not 105",
-   "repo": "python-week2",
-   "date": "2026-12-20T23:14:01+05:30"
+   "sha": "d5ca60d",
+   "message": "add day23 notes",
+   "repo": "python-week4",
+   "date": "2026-12-21T21:18:40+05:30"
   },
   {
-   "sha": "4fcd9f4",
-   "message": "README: Docker",
-   "repo": "expense-tracker-api",
-   "date": "2026-12-20T22:57:04+05:30"
+   "sha": "e476fe4",
+   "message": "Ask my notes: answer questions from the top 5 retrieved chunks",
+   "repo": "ask-my-notes",
+   "date": "2026-12-21T21:15:16+05:30"
   },
   {
-   "sha": "70d4b02",
-   "message": "Add Dockerfile and .dockerignore",
-   "repo": "expense-tracker-api",
-   "date": "2026-12-20T22:55:42+05:30"
+   "sha": "e020983",
+   "message": "Keyword retrieval: score chunks and pick the top 3",
+   "repo": "ask-my-notes",
+   "date": "2026-12-21T20:53:31+05:30"
   }
  ],
  "problems": [
@@ -733,7 +733,9 @@
    "pattern": "Linked lists",
    "patternGuessed": false,
    "first": "2026-12-16",
-   "redos": [],
+   "redos": [
+    "2026-12-21"
+   ],
    "redoLater": false
   },
   {
@@ -857,6 +859,46 @@
    "pattern": "Recursion",
    "patternGuessed": false,
    "first": "2026-12-20",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 42,
+   "title": "Trapping Rain Water",
+   "slug": "trapping-rain-water",
+   "pattern": "Two pointers",
+   "patternGuessed": true,
+   "first": "2026-12-21",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 100,
+   "title": "Same Tree",
+   "slug": "same-tree",
+   "pattern": "Trees",
+   "patternGuessed": true,
+   "first": "2026-12-21",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 101,
+   "title": "Symmetric Tree",
+   "slug": "symmetric-tree",
+   "pattern": "Trees",
+   "patternGuessed": true,
+   "first": "2026-12-21",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 112,
+   "title": "Path Sum",
+   "slug": "path-sum",
+   "pattern": "Trees",
+   "patternGuessed": true,
+   "first": "2026-12-21",
    "redos": [],
    "redoLater": false
   }

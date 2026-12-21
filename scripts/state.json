@@ -91,6 +91,16 @@
    ],
    "title": "Two Sum"
   },
+  "100": {
+   "slug": "same-tree",
+   "tags": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+   ],
+   "title": "Same Tree"
+  },
   "1004": {
    "slug": "max-consecutive-ones-iii",
    "tags": [
@@ -100,6 +110,16 @@
     "Prefix Sum"
    ],
    "title": "Max Consecutive Ones III"
+  },
+  "101": {
+   "slug": "symmetric-tree",
+   "tags": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+   ],
+   "title": "Symmetric Tree"
   },
   "104": {
    "slug": "maximum-depth-of-binary-tree",
@@ -138,6 +158,16 @@
     "Greedy"
    ],
    "title": "Container With Most Water"
+  },
+  "112": {
+   "slug": "path-sum",
+   "tags": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+   ],
+   "title": "Path Sum"
   },
   "118": {
    "slug": "pascals-triangle",
@@ -532,6 +562,17 @@
     "Dynamic Programming"
    ],
    "title": "Is Subsequence"
+  },
+  "42": {
+   "slug": "trapping-rain-water",
+   "tags": [
+    "Array",
+    "Two Pointers",
+    "Dynamic Programming",
+    "Stack",
+    "Monotonic Stack"
+   ],
+   "title": "Trapping Rain Water"
   },
   "438": {
    "slug": "find-all-anagrams-in-a-string",
