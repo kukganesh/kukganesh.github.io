@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T21:27:28+05:30",
+ "generated": "2026-12-23T01:56:39+05:30",
  "today": "2026-12-22",
  "plan": {
   "start": "2026-11-29",
@@ -29,9 +29,27 @@
   "2026-12-19": 5,
   "2026-12-20": 6,
   "2026-12-21": 14,
-  "2026-12-22": 2
+  "2026-12-22": 5
  },
  "latest": [
+  {
+   "sha": "21f973c",
+   "message": "add day24 notes",
+   "repo": "python-week4",
+   "date": "2026-12-22T22:24:39+05:30"
+  },
+  {
+   "sha": "d4b92d3",
+   "message": "add readme and requirements.txt",
+   "repo": "ask-my-notes",
+   "date": "2026-12-22T22:21:10+05:30"
+  },
+  {
+   "sha": "3f03e93",
+   "message": "Boost chunks from the day in the question; dedupe sources; add /ask endpoint",
+   "repo": "ask-my-notes",
+   "date": "2026-12-22T22:16:02+05:30"
+  },
   {
    "sha": "526e211",
    "message": "Move the RAG pipeline into answer_question()",
@@ -43,24 +61,6 @@
    "message": "add day24 leetcode files",
    "repo": "python-week4",
    "date": "2026-12-22T19:38:00+05:30"
-  },
-  {
-   "sha": "b369ff1",
-   "message": "update problems_list.md (day23)",
-   "repo": "python-week4",
-   "date": "2026-12-21T21:50:10+05:30"
-  },
-  {
-   "sha": "af0e88e",
-   "message": "rearrange day23 folder",
-   "repo": "python-week4",
-   "date": "2026-12-21T21:20:24+05:30"
-  },
-  {
-   "sha": "d5ca60d",
-   "message": "add day23 notes",
-   "repo": "python-week4",
-   "date": "2026-12-21T21:18:40+05:30"
   }
  ],
  "problems": [
