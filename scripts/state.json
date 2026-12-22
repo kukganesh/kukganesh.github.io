@@ -159,6 +159,16 @@
    ],
    "title": "Container With Most Water"
   },
+  "111": {
+   "slug": "minimum-depth-of-binary-tree",
+   "tags": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+   ],
+   "title": "Minimum Depth of Binary Tree"
+  },
   "112": {
    "slug": "path-sum",
    "tags": [
@@ -622,6 +632,16 @@
    ],
    "title": "Maximum Subarray"
   },
+  "543": {
+   "slug": "diameter-of-binary-tree",
+   "tags": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree",
+    "DP on Trees"
+   ],
+   "title": "Diameter of Binary Tree"
+  },
   "560": {
    "slug": "subarray-sum-equals-k",
    "tags": [
@@ -722,6 +742,17 @@
     "String"
    ],
    "title": "Jewels and Stones"
+  },
+  "79": {
+   "slug": "word-search",
+   "tags": [
+    "Array",
+    "String",
+    "Backtracking",
+    "Depth-First Search",
+    "Matrix"
+   ],
+   "title": "Word Search"
   },
   "83": {
    "slug": "remove-duplicates-from-sorted-list",
