@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T21:21:56+05:30",
+ "generated": "2026-12-24T01:29:09+05:30",
  "today": "2026-12-23",
  "plan": {
   "start": "2026-11-29",
@@ -30,38 +30,38 @@
   "2026-12-20": 6,
   "2026-12-21": 14,
   "2026-12-22": 5,
-  "2026-12-23": 14
+  "2026-12-23": 19
  },
  "latest": [
   {
-   "sha": "5f5c28a",
-   "message": "Update nights every 6 hours",
-   "repo": "kukganesh",
-   "date": "2026-12-23T20:57:41+05:30"
+   "sha": "5c1cafa",
+   "message": "Add day 25 notes",
+   "repo": "python-week4",
+   "date": "2026-12-23T22:47:56+05:30"
   },
   {
-   "sha": "eef8520",
-   "message": "Revise model information in README.md",
+   "sha": "b0f012b",
+   "message": "Return answer and sources as lowercase keys with sources as a list; validate empty questions",
    "repo": "ask-my-notes",
-   "date": "2026-12-23T20:54:23+05:30"
+   "date": "2026-12-23T22:45:36+05:30"
   },
   {
-   "sha": "0ec726b",
-   "message": "Fix ticket overlap",
-   "repo": "kukganesh",
-   "date": "2026-12-23T20:48:46+05:30"
+   "sha": "49d225c",
+   "message": "update README",
+   "repo": "ask-my-notes",
+   "date": "2026-12-23T22:01:06+05:30"
   },
   {
-   "sha": "5ce7474",
-   "message": "Fix header on desktop",
-   "repo": "kukganesh",
-   "date": "2026-12-23T20:48:38+05:30"
+   "sha": "26d6889",
+   "message": "update day25 problems list",
+   "repo": "python-week4",
+   "date": "2026-12-23T21:59:27+05:30"
   },
   {
-   "sha": "ab5f415",
-   "message": "Remove snake workflow",
-   "repo": "kukganesh",
-   "date": "2026-12-23T20:47:27+05:30"
+   "sha": "9fa9680",
+   "message": "remove unused import in llm.py",
+   "repo": "ask-my-notes",
+   "date": "2026-12-23T21:57:01+05:30"
   }
  ],
  "problems": [
@@ -941,6 +941,16 @@
    "title": "3Sum",
    "slug": "3sum",
    "pattern": "Two pointers",
+   "patternGuessed": true,
+   "first": "2026-12-23",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 98,
+   "title": "Validate Binary Search Tree",
+   "slug": "validate-binary-search-tree",
+   "pattern": "Trees",
    "patternGuessed": true,
    "first": "2026-12-23",
    "redos": [],

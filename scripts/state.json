@@ -847,6 +847,16 @@
     "Sorting"
    ],
    "title": "Squares of a Sorted Array"
+  },
+  "98": {
+   "slug": "validate-binary-search-tree",
+   "tags": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Search Tree",
+    "Binary Tree"
+   ],
+   "title": "Validate Binary Search Tree"
   }
  }
 }
