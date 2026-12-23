@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T05:57:56+05:30",
+ "generated": "2026-12-23T21:21:56+05:30",
  "today": "2026-12-23",
  "plan": {
   "start": "2026-11-29",
@@ -29,38 +29,39 @@
   "2026-12-19": 5,
   "2026-12-20": 6,
   "2026-12-21": 14,
-  "2026-12-22": 5
+  "2026-12-22": 5,
+  "2026-12-23": 14
  },
  "latest": [
   {
-   "sha": "21f973c",
-   "message": "add day24 notes",
-   "repo": "python-week4",
-   "date": "2026-12-22T22:24:39+05:30"
+   "sha": "5f5c28a",
+   "message": "Update nights every 6 hours",
+   "repo": "kukganesh",
+   "date": "2026-12-23T20:57:41+05:30"
   },
   {
-   "sha": "d4b92d3",
-   "message": "add readme and requirements.txt",
+   "sha": "eef8520",
+   "message": "Revise model information in README.md",
    "repo": "ask-my-notes",
-   "date": "2026-12-22T22:21:10+05:30"
+   "date": "2026-12-23T20:54:23+05:30"
   },
   {
-   "sha": "3f03e93",
-   "message": "Boost chunks from the day in the question; dedupe sources; add /ask endpoint",
-   "repo": "ask-my-notes",
-   "date": "2026-12-22T22:16:02+05:30"
+   "sha": "0ec726b",
+   "message": "Fix ticket overlap",
+   "repo": "kukganesh",
+   "date": "2026-12-23T20:48:46+05:30"
   },
   {
-   "sha": "526e211",
-   "message": "Move the RAG pipeline into answer_question()",
-   "repo": "ask-my-notes",
-   "date": "2026-12-22T20:44:29+05:30"
+   "sha": "5ce7474",
+   "message": "Fix header on desktop",
+   "repo": "kukganesh",
+   "date": "2026-12-23T20:48:38+05:30"
   },
   {
-   "sha": "457b775",
-   "message": "add day24 leetcode files",
-   "repo": "python-week4",
-   "date": "2026-12-22T19:38:00+05:30"
+   "sha": "ab5f415",
+   "message": "Remove snake workflow",
+   "repo": "kukganesh",
+   "date": "2026-12-23T20:47:27+05:30"
   }
  ],
  "problems": [
@@ -619,7 +620,8 @@
    "first": "2026-12-12",
    "redos": [
     "2026-12-14",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-23"
    ],
    "redoLater": false
   },
@@ -931,6 +933,36 @@
    "pattern": "Trees",
    "patternGuessed": true,
    "first": "2026-12-22",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 15,
+   "title": "3Sum",
+   "slug": "3sum",
+   "pattern": "Two pointers",
+   "patternGuessed": true,
+   "first": "2026-12-23",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 110,
+   "title": "Balanced Binary Tree",
+   "slug": "balanced-binary-tree",
+   "pattern": "Trees",
+   "patternGuessed": true,
+   "first": "2026-12-23",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 153,
+   "title": "Find Minimum in Rotated Sorted Array",
+   "slug": "find-minimum-in-rotated-sorted-array",
+   "pattern": "Binary search",
+   "patternGuessed": true,
+   "first": "2026-12-23",
    "redos": [],
    "redoLater": false
   }
