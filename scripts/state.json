@@ -441,6 +441,15 @@
    ],
    "title": "Invert Binary Tree"
   },
+  "232": {
+   "slug": "implement-queue-using-stacks",
+   "tags": [
+    "Stack",
+    "Design",
+    "Queue"
+   ],
+   "title": "Implement Queue using Stacks"
+  },
   "234": {
    "slug": "palindrome-linked-list",
    "tags": [
@@ -727,6 +736,15 @@
     "Newton's Method"
    ],
    "title": "Sqrt(x)"
+  },
+  "70": {
+   "slug": "climbing-stairs",
+   "tags": [
+    "Math",
+    "Dynamic Programming",
+    "Memoization"
+   ],
+   "title": "Climbing Stairs"
   },
   "704": {
    "slug": "binary-search",
