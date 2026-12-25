@@ -299,6 +299,15 @@
    ],
    "title": "3Sum"
   },
+  "150": {
+   "slug": "evaluate-reverse-polish-notation",
+   "tags": [
+    "Array",
+    "Math",
+    "Stack"
+   ],
+   "title": "Evaluate Reverse Polish Notation"
+  },
   "153": {
    "slug": "find-minimum-in-rotated-sorted-array",
    "tags": [
@@ -538,6 +547,14 @@
     "Prefix Sum"
    ],
    "title": "Range Sum Query - Immutable"
+  },
+  "34": {
+   "slug": "find-first-and-last-position-of-element-in-sorted-array",
+   "tags": [
+    "Array",
+    "Binary Search"
+   ],
+   "title": "Find First and Last Position of Element in Sorted Array"
   },
   "344": {
    "slug": "reverse-string",

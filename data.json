@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T05:43:27+05:30",
+ "generated": "2026-12-26T01:22:57+05:30",
  "today": "2026-12-25",
  "plan": {
   "start": "2026-11-29",
@@ -31,9 +31,28 @@
   "2026-12-21": 14,
   "2026-12-22": 5,
   "2026-12-23": 19,
-  "2026-12-24": 2
+  "2026-12-24": 2,
+  "2026-12-25": 3
  },
  "latest": [
+  {
+   "sha": "48b1f2d",
+   "message": "add day27 notes",
+   "repo": "python-week4",
+   "date": "2026-12-25T23:18:35+05:30"
+  },
+  {
+   "sha": "38f93bd",
+   "message": "Add API tests for empty question, valid question and response shape",
+   "repo": "ask-my-notes",
+   "date": "2026-12-25T23:15:49+05:30"
+  },
+  {
+   "sha": "75a3521",
+   "message": "add day27 leetcode files",
+   "repo": "python-week4",
+   "date": "2026-12-25T21:56:56+05:30"
+  },
   {
    "sha": "55ff50e",
    "message": "Update header",
@@ -45,24 +64,6 @@
    "message": "add day26 leetcode files and notes",
    "repo": "python-week4",
    "date": "2026-12-24T21:34:38+05:30"
-  },
-  {
-   "sha": "5c1cafa",
-   "message": "Add day 25 notes",
-   "repo": "python-week4",
-   "date": "2026-12-23T22:47:56+05:30"
-  },
-  {
-   "sha": "b0f012b",
-   "message": "Return answer and sources as lowercase keys with sources as a list; validate empty questions",
-   "repo": "ask-my-notes",
-   "date": "2026-12-23T22:45:36+05:30"
-  },
-  {
-   "sha": "49d225c",
-   "message": "update README",
-   "repo": "ask-my-notes",
-   "date": "2026-12-23T22:01:06+05:30"
   }
  ],
  "problems": [
@@ -835,7 +836,9 @@
    "pattern": "Binary search",
    "patternGuessed": false,
    "first": "2026-12-19",
-   "redos": [],
+   "redos": [
+    "2026-12-25"
+   ],
    "redoLater": false
   },
   {
@@ -995,6 +998,26 @@
    "pattern": "Stack",
    "patternGuessed": true,
    "first": "2026-12-24",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 34,
+   "title": "Find First and Last Position of Element in Sorted Array",
+   "slug": "find-first-and-last-position-of-element-in-sorted-array",
+   "pattern": "Binary search",
+   "patternGuessed": true,
+   "first": "2026-12-25",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 150,
+   "title": "Evaluate Reverse Polish Notation",
+   "slug": "evaluate-reverse-polish-notation",
+   "pattern": "Stack",
+   "patternGuessed": true,
+   "first": "2026-12-25",
    "redos": [],
    "redoLater": false
   }
