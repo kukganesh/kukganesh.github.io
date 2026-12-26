@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T05:28:13+05:30",
+ "generated": "2026-12-27T00:23:36+05:30",
  "today": "2026-12-26",
  "plan": {
   "start": "2026-11-29",
@@ -32,9 +32,28 @@
   "2026-12-22": 5,
   "2026-12-23": 19,
   "2026-12-24": 2,
-  "2026-12-25": 3
+  "2026-12-25": 3,
+  "2026-12-26": 3
  },
  "latest": [
+  {
+   "sha": "8b29cae",
+   "message": "Update README",
+   "repo": "python-week3",
+   "date": "2026-12-26T22:28:15+05:30"
+  },
+  {
+   "sha": "6769d6e",
+   "message": "add day28 notes and week4 readme",
+   "repo": "python-week4",
+   "date": "2026-12-26T22:27:59+05:30"
+  },
+  {
+   "sha": "e2ac8f9",
+   "message": "add day 28 leetcode files",
+   "repo": "python-week4",
+   "date": "2026-12-26T22:21:51+05:30"
+  },
   {
    "sha": "48b1f2d",
    "message": "add day27 notes",
@@ -46,24 +65,6 @@
    "message": "Add API tests for empty question, valid question and response shape",
    "repo": "ask-my-notes",
    "date": "2026-12-25T23:15:49+05:30"
-  },
-  {
-   "sha": "75a3521",
-   "message": "add day27 leetcode files",
-   "repo": "python-week4",
-   "date": "2026-12-25T21:56:56+05:30"
-  },
-  {
-   "sha": "55ff50e",
-   "message": "Update header",
-   "repo": "kukganesh",
-   "date": "2026-12-24T21:57:43+05:30"
-  },
-  {
-   "sha": "2651766",
-   "message": "add day26 leetcode files and notes",
-   "repo": "python-week4",
-   "date": "2026-12-24T21:34:38+05:30"
   }
  ],
  "problems": [
@@ -848,7 +849,9 @@
    "pattern": "Trees",
    "patternGuessed": false,
    "first": "2026-12-20",
-   "redos": [],
+   "redos": [
+    "2026-12-26"
+   ],
    "redoLater": false
   },
   {
@@ -898,7 +901,9 @@
    "pattern": "Trees",
    "patternGuessed": true,
    "first": "2026-12-21",
-   "redos": [],
+   "redos": [
+    "2026-12-26"
+   ],
    "redoLater": false
   },
   {
