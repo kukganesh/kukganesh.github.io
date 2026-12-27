@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T20:56:32+05:30",
+ "generated": "2026-12-28T00:24:13+05:30",
  "today": "2026-12-27",
  "plan": {
   "start": "2026-11-29",
@@ -34,9 +34,15 @@
   "2026-12-24": 2,
   "2026-12-25": 3,
   "2026-12-26": 3,
-  "2026-12-27": 1
+  "2026-12-27": 2
  },
  "latest": [
+  {
+   "sha": "ffdbaec",
+   "message": "add day29 leetcode files and notes",
+   "repo": "python-week5",
+   "date": "2026-12-27T22:16:29+05:30"
+  },
   {
    "sha": "de1616c",
    "message": "Initial commit",
@@ -60,12 +66,6 @@
    "message": "add day 28 leetcode files",
    "repo": "python-week4",
    "date": "2026-12-26T22:21:51+05:30"
-  },
-  {
-   "sha": "48b1f2d",
-   "message": "add day27 notes",
-   "repo": "python-week4",
-   "date": "2026-12-25T23:18:35+05:30"
   }
  ],
  "problems": [
@@ -1024,6 +1024,46 @@
    "pattern": "Stack",
    "patternGuessed": true,
    "first": "2026-12-25",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 94,
+   "title": "Binary Tree Inorder Traversal",
+   "slug": "binary-tree-inorder-traversal",
+   "pattern": "Stack",
+   "patternGuessed": true,
+   "first": "2026-12-27",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 102,
+   "title": "Binary Tree Level Order Traversal",
+   "slug": "binary-tree-level-order-traversal",
+   "pattern": "Trees",
+   "patternGuessed": true,
+   "first": "2026-12-27",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 144,
+   "title": "Binary Tree Preorder Traversal",
+   "slug": "binary-tree-preorder-traversal",
+   "pattern": "Stack",
+   "patternGuessed": true,
+   "first": "2026-12-27",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 145,
+   "title": "Binary Tree Postorder Traversal",
+   "slug": "binary-tree-postorder-traversal",
+   "pattern": "Stack",
+   "patternGuessed": true,
+   "first": "2026-12-27",
    "redos": [],
    "redoLater": false
   }
