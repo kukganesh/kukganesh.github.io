@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T05:20:30+05:30",
+ "generated": "2026-12-29T22:07:15+05:30",
  "today": "2026-12-29",
  "plan": {
   "start": "2026-11-29",
@@ -35,9 +35,16 @@
   "2026-12-25": 3,
   "2026-12-26": 3,
   "2026-12-27": 2,
-  "2026-12-28": 1
+  "2026-12-28": 1,
+  "2026-12-29": 1
  },
  "latest": [
+  {
+   "sha": "c6041a4",
+   "message": "Add problems list markdown file",
+   "repo": "python-week5",
+   "date": "2026-12-29T18:01:40+05:30"
+  },
   {
    "sha": "0eefe38",
    "message": "Add problems list to markdown file",
@@ -61,12 +68,6 @@
    "message": "Update README",
    "repo": "python-week3",
    "date": "2026-12-26T22:28:15+05:30"
-  },
-  {
-   "sha": "6769d6e",
-   "message": "add day28 notes and week4 readme",
-   "repo": "python-week4",
-   "date": "2026-12-26T22:27:59+05:30"
   }
  ],
  "problems": [
@@ -997,7 +998,9 @@
    "pattern": "Dynamic programming",
    "patternGuessed": true,
    "first": "2026-12-24",
-   "redos": [],
+   "redos": [
+    "2026-12-29"
+   ],
    "redoLater": false
   },
   {
