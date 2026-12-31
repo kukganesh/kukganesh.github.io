@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T06:31:39+05:30",
+ "generated": "2026-12-31T22:00:15+05:30",
  "today": "2026-12-31",
  "plan": {
   "start": "2026-11-29",
@@ -37,9 +37,16 @@
   "2026-12-27": 2,
   "2026-12-28": 1,
   "2026-12-29": 1,
-  "2026-12-30": 1
+  "2026-12-30": 1,
+  "2026-12-31": 1
  },
  "latest": [
+  {
+   "sha": "3e691e8",
+   "message": "add day33 leetcode files",
+   "repo": "python-week5",
+   "date": "2026-12-31T21:42:26+05:30"
+  },
   {
    "sha": "03fe22b",
    "message": "Add problems list to markdown file",
@@ -63,12 +70,6 @@
    "message": "add day29 leetcode files and notes",
    "repo": "python-week5",
    "date": "2026-12-27T22:16:29+05:30"
-  },
-  {
-   "sha": "de1616c",
-   "message": "Initial commit",
-   "repo": "python-week5",
-   "date": "2026-12-27T15:05:51+05:30"
   }
  ],
  "problems": [
@@ -950,7 +951,9 @@
    "pattern": "Trees",
    "patternGuessed": true,
    "first": "2026-12-22",
-   "redos": [],
+   "redos": [
+    "2026-12-31"
+   ],
    "redoLater": false
   },
   {
