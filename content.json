@@ -2,6 +2,22 @@
  "_readme": "Written by hand. work: tools built (body is HTML, run is a real terminal session). code: the API on each day. now, tools: the Now section. notes: one-line notes for the calendar readout. errata: mistakes carried over from before notes had a Show column; new ones come from the notes via data.json.",
  "work": [
   {
+   "t": "Ask My Notes",
+   "from": "2026-12-21",
+   "to": "2026-12-25",
+   "stack": "Python, FastAPI, Ollama, pytest",
+   "body": "<p>A small RAG app that answers questions about my own daily notes. It splits the notes into sections, finds the ones that match the question, and gives only those to a local language model through Ollama, which writes the answer and lists the note files it came from. No API key and no cloud service. It runs from the command line and as a FastAPI endpoint, <code>POST /ask</code>, with three tests that run without the model.</p>\n  <h4>What it taught me</h4>\n  <ul><li>RAG is mostly retrieval. When an answer was wrong, the right note was usually missing from the chunks, so the fix was in the scoring, not the model.</li><li>Every chunk has to remember its source file. Twenty notes give twenty sections called \"Mistakes today\".</li><li>Equal scores keep file order, so a question about day 23 found days 17 to 21. A bonus for the day named in the question fixed it.</li><li>Temperature 0 gives the same answer every time, and a good API test swaps the model for a fake.</li></ul>\n  <p class=\"pending\">It runs on my own machine, so there is no live demo yet.</p>",
+   "runLabel": "Example from the README",
+   "file": "POST /ask",
+   "run": "$ curl -X POST localhost:8000/ask \\\n    -H \"Content-Type: application/json\" \\\n    -d '{\"question\": \"What mistakes did I make on day 23?\"}'\n200 {\n  \"answer\": \"- #112: used None as the end of a path (should be a leaf)\n             - #101: could not see where to start (needed a helper function)\n             - Loader: used append(list) instead of extend(list)\",\n  \"sources\": [\"day23_notes.md\"]\n}",
+   "links": [
+    [
+     "Repository",
+     "https://github.com/kukganesh/ask-my-notes"
+    ]
+   ]
+  },
+  {
    "t": "Expense Tracker Frontend",
    "from": "2026-12-12",
    "to": "2026-12-17",
@@ -127,47 +143,72 @@
  "now": [
   [
    "Done",
-   "Accounts for the expense API: bcrypt passwords, JWT login, per-user expenses, six pytest tests and a Dockerfile. The React page has register and login, and both are live."
+   "Ask My Notes: a RAG app on a local model, with a FastAPI endpoint and three tests. Also tree traversals, a resume and a GitHub profile."
   ],
   [
    "This week",
-   "A first AI project: a RAG app, built on the same pieces as the expense API (FastAPI, login, a database, deployment)."
+   "Ask My Notes: a Dockerfile, then per-user notes with login and PostgreSQL."
   ],
   [
    "This week",
-   "Resume and GitHub cleanup, then start applying for internships."
+   "Applying: internship drives through the placement cell, and a shortlist of Python backend roles."
   ],
   [
    "This week",
-   "Recursion and trees, plus the scheduled cold redos."
+   "The scheduled cold redos, then more trees and dynamic programming."
   ],
   [
    "Next",
-   "PostgreSQL in place of SQLite, so data survives a restart."
+   "A hosted demo of Ask My Notes that picks the model provider from an environment variable."
   ],
   [
    "Later",
-   "PATCH from a JSON body, and a monthly summary endpoint."
+   "Embeddings, so Ask My Notes finds notes by meaning instead of keywords."
   ]
  ],
  "tools": [
   [
    "Using",
-   "Python, FastAPI, Pydantic, SQL and SQLite, JWT and bcrypt, pytest, REST and HTTP, React with Vite, Git and GitHub, Render and Vercel, data structures and algorithms"
+   "Python, FastAPI, Pydantic, SQL and SQLite, JWT and bcrypt, pytest, Docker, REST and HTTP, React with Vite, Ollama and local models, Git and GitHub, Render and Vercel, data structures and algorithms"
   ],
   [
    "Learning",
-   "Docker, recursion and trees"
+   "RAG, recursion and trees, dynamic programming"
   ],
   [
    "Next",
-   "RAG and LLM APIs, PostgreSQL"
+   "PostgreSQL, embeddings, hosted LLM APIs"
   ]
  ],
  "notes": {
   "2026-11-29": "Wrote hello.py."
  },
  "errata": [
+  {
+   "day": 29,
+   "mistake": "#102: put `node.left.val` in the queue, so the next item was a number with no `.val`.",
+   "fix": "Put the nodes themselves in the queue: `node.left` and `node.right`."
+  },
+  {
+   "day": 28,
+   "mistake": "#56: removed intervals from the list while looping over it, so the wrong ones went.",
+   "fix": "Build a new list instead of editing the one being looped over."
+  },
+  {
+   "day": 27,
+   "mistake": "#34: found one match and walked outward. O(n), and out of range at the ends.",
+   "fix": "Two binary searches. The second one needs `right = len(nums)`."
+  },
+  {
+   "day": 24,
+   "mistake": "#543: computed the depth again at every node. O(n²), and it failed on a long chain.",
+   "fix": "One pass that records the best answer as it goes, in `self.best`."
+  },
+  {
+   "day": 24,
+   "mistake": "Ask My Notes: a question about \"day 23\" only found days 17 to 21, because equal scores keep file order.",
+   "fix": "Give chunks from the day named in the question a bonus."
+  },
   {
    "day": 19,
    "mistake": "`get_current_user`: wrote `HTTPException(...)` without `raise`, so a bad token crashed with a 500.",
