@@ -375,6 +375,15 @@
    ],
    "title": "Min Stack"
   },
+  "160": {
+   "slug": "intersection-of-two-linked-lists",
+   "tags": [
+    "Hash Table",
+    "Linked List",
+    "Two Pointers"
+   ],
+   "title": "Intersection of Two Linked Lists"
+  },
   "167": {
    "slug": "two-sum-ii-input-array-is-sorted",
    "tags": [
@@ -745,6 +754,15 @@
    ],
    "title": "Diameter of Binary Tree"
   },
+  "56": {
+   "slug": "merge-intervals",
+   "tags": [
+    "Array",
+    "Sorting",
+    "Quicksort"
+   ],
+   "title": "Merge Intervals"
+  },
   "560": {
    "slug": "subarray-sum-equals-k",
    "tags": [
@@ -838,6 +856,15 @@
     "Monotonic Stack"
    ],
    "title": "Daily Temperatures"
+  },
+  "74": {
+   "slug": "search-a-2d-matrix",
+   "tags": [
+    "Array",
+    "Binary Search",
+    "Matrix"
+   ],
+   "title": "Search a 2D Matrix"
   },
   "744": {
    "slug": "find-smallest-letter-greater-than-target",

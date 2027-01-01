@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T06:53:39+05:30",
+ "generated": "2027-01-01T22:40:26+05:30",
  "today": "2027-01-01",
  "plan": {
   "start": "2026-11-29",
@@ -38,38 +38,39 @@
   "2026-12-28": 1,
   "2026-12-29": 1,
   "2026-12-30": 1,
-  "2026-12-31": 1
+  "2026-12-31": 1,
+  "2027-01-01": 4
  },
  "latest": [
+  {
+   "sha": "2691ee9",
+   "message": "Fix day 28 list: number the lines for 56 and 160",
+   "repo": "python-week4",
+   "date": "2027-01-01T22:38:58+05:30"
+  },
+  {
+   "sha": "b4f6e31",
+   "message": "Fix day 24 list: 74 Search a 2D Matrix, not 79",
+   "repo": "python-week4",
+   "date": "2027-01-01T22:38:27+05:30"
+  },
+  {
+   "sha": "c91b0c2",
+   "message": "Add missing notes",
+   "repo": "python-week5",
+   "date": "2027-01-01T22:34:33+05:30"
+  },
+  {
+   "sha": "41208b6",
+   "message": "Add day34 leetcode files",
+   "repo": "python-week5",
+   "date": "2027-01-01T22:28:37+05:30"
+  },
   {
    "sha": "3e691e8",
    "message": "add day33 leetcode files",
    "repo": "python-week5",
    "date": "2026-12-31T21:42:26+05:30"
-  },
-  {
-   "sha": "03fe22b",
-   "message": "Add problems list to markdown file",
-   "repo": "python-week5",
-   "date": "2026-12-30T23:12:26+05:30"
-  },
-  {
-   "sha": "c6041a4",
-   "message": "Add problems list markdown file",
-   "repo": "python-week5",
-   "date": "2026-12-29T18:01:40+05:30"
-  },
-  {
-   "sha": "0eefe38",
-   "message": "Add problems list to markdown file",
-   "repo": "python-week5",
-   "date": "2026-12-28T20:32:16+05:30"
-  },
-  {
-   "sha": "ffdbaec",
-   "message": "add day29 leetcode files and notes",
-   "repo": "python-week5",
-   "date": "2026-12-27T22:16:29+05:30"
   }
  ],
  "problems": [
@@ -78,7 +79,7 @@
    "title": "Contains Duplicate",
    "slug": "contains-duplicate",
    "pattern": "Hashmaps and sets",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-11-29",
    "redos": [],
    "redoLater": false
@@ -629,7 +630,8 @@
    "redos": [
     "2026-12-14",
     "2026-12-18",
-    "2026-12-23"
+    "2026-12-23",
+    "2027-01-01"
    ],
    "redoLater": false
   },
@@ -885,7 +887,7 @@
    "title": "Trapping Rain Water",
    "slug": "trapping-rain-water",
    "pattern": "Two pointers",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-21",
    "redos": [],
    "redoLater": false
@@ -895,7 +897,7 @@
    "title": "Same Tree",
    "slug": "same-tree",
    "pattern": "Trees",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-21",
    "redos": [],
    "redoLater": false
@@ -905,7 +907,7 @@
    "title": "Symmetric Tree",
    "slug": "symmetric-tree",
    "pattern": "Trees",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-21",
    "redos": [
     "2026-12-26"
@@ -917,7 +919,7 @@
    "title": "Path Sum",
    "slug": "path-sum",
    "pattern": "Trees",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-21",
    "redos": [
     "2026-12-28"
@@ -925,11 +927,11 @@
    "redoLater": false
   },
   {
-   "num": 79,
-   "title": "Word Search",
-   "slug": "word-search",
-   "pattern": "Strings and numbers",
-   "patternGuessed": true,
+   "num": 74,
+   "title": "Search a 2D Matrix",
+   "slug": "search-a-2d-matrix",
+   "pattern": "Binary search",
+   "patternGuessed": false,
    "first": "2026-12-22",
    "redos": [],
    "redoLater": false
@@ -939,7 +941,7 @@
    "title": "Minimum Depth of Binary Tree",
    "slug": "minimum-depth-of-binary-tree",
    "pattern": "Trees",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-22",
    "redos": [],
    "redoLater": false
@@ -949,7 +951,7 @@
    "title": "Diameter of Binary Tree",
    "slug": "diameter-of-binary-tree",
    "pattern": "Trees",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-22",
    "redos": [
     "2026-12-31"
@@ -961,7 +963,7 @@
    "title": "3Sum",
    "slug": "3sum",
    "pattern": "Two pointers",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-23",
    "redos": [],
    "redoLater": false
@@ -971,7 +973,7 @@
    "title": "Validate Binary Search Tree",
    "slug": "validate-binary-search-tree",
    "pattern": "Trees",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-23",
    "redos": [],
    "redoLater": false
@@ -981,7 +983,7 @@
    "title": "Balanced Binary Tree",
    "slug": "balanced-binary-tree",
    "pattern": "Trees",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-23",
    "redos": [],
    "redoLater": false
@@ -991,7 +993,7 @@
    "title": "Find Minimum in Rotated Sorted Array",
    "slug": "find-minimum-in-rotated-sorted-array",
    "pattern": "Binary search",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-23",
    "redos": [],
    "redoLater": false
@@ -1001,7 +1003,7 @@
    "title": "Climbing Stairs",
    "slug": "climbing-stairs",
    "pattern": "Dynamic programming",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-24",
    "redos": [
     "2026-12-29"
@@ -1013,7 +1015,7 @@
    "title": "Implement Queue using Stacks",
    "slug": "implement-queue-using-stacks",
    "pattern": "Stack",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-24",
    "redos": [],
    "redoLater": false
@@ -1023,7 +1025,7 @@
    "title": "Find First and Last Position of Element in Sorted Array",
    "slug": "find-first-and-last-position-of-element-in-sorted-array",
    "pattern": "Binary search",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-25",
    "redos": [],
    "redoLater": false
@@ -1033,8 +1035,28 @@
    "title": "Evaluate Reverse Polish Notation",
    "slug": "evaluate-reverse-polish-notation",
    "pattern": "Stack",
-   "patternGuessed": true,
+   "patternGuessed": false,
    "first": "2026-12-25",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 56,
+   "title": "Merge Intervals",
+   "slug": "merge-intervals",
+   "pattern": "Intervals",
+   "patternGuessed": false,
+   "first": "2026-12-26",
+   "redos": [],
+   "redoLater": false
+  },
+  {
+   "num": 160,
+   "title": "Intersection of Two Linked Lists",
+   "slug": "intersection-of-two-linked-lists",
+   "pattern": "Linked lists",
+   "patternGuessed": false,
+   "first": "2026-12-26",
    "redos": [],
    "redoLater": false
   },
@@ -1042,8 +1064,8 @@
    "num": 94,
    "title": "Binary Tree Inorder Traversal",
    "slug": "binary-tree-inorder-traversal",
-   "pattern": "Stack",
-   "patternGuessed": true,
+   "pattern": "Tree traversal",
+   "patternGuessed": false,
    "first": "2026-12-27",
    "redos": [],
    "redoLater": false
@@ -1052,8 +1074,8 @@
    "num": 102,
    "title": "Binary Tree Level Order Traversal",
    "slug": "binary-tree-level-order-traversal",
-   "pattern": "Trees",
-   "patternGuessed": true,
+   "pattern": "Tree traversal",
+   "patternGuessed": false,
    "first": "2026-12-27",
    "redos": [],
    "redoLater": false
@@ -1062,8 +1084,8 @@
    "num": 144,
    "title": "Binary Tree Preorder Traversal",
    "slug": "binary-tree-preorder-traversal",
-   "pattern": "Stack",
-   "patternGuessed": true,
+   "pattern": "Tree traversal",
+   "patternGuessed": false,
    "first": "2026-12-27",
    "redos": [],
    "redoLater": false
@@ -1072,8 +1094,8 @@
    "num": 145,
    "title": "Binary Tree Postorder Traversal",
    "slug": "binary-tree-postorder-traversal",
-   "pattern": "Stack",
-   "patternGuessed": true,
+   "pattern": "Tree traversal",
+   "patternGuessed": false,
    "first": "2026-12-27",
    "redos": [],
    "redoLater": false
