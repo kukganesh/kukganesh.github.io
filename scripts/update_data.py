@@ -133,7 +133,7 @@ def read_commits(cloned):
 LIST_NAME = re.compile(r"problems?_?list\.md$", re.I)
 DAY_DIR = re.compile(r"^day(\d+)$", re.I)
 # "# 1. 1456 redo", "# 2 . 724 redo", "# 3. 20(redo)", "# 4. 567 | Fixed window | redo later"
-EMPTY_ITEM = re.compile(r"^\s*#\s*\d+\s*\.?\s*$")
+EMPTY_ITEM = re.compile(r"^\s*#\s*\d+\s*\.\s*$")  # "# 6." with nothing after it; "# 56" (no dot) is reported, not skipped
 LINE = re.compile(r"^\s*#\s*\d+\s*\.\s*(\d+)\s*(\(?\s*redo\s*\)?)?\s*(.*)$", re.I)
 
 
